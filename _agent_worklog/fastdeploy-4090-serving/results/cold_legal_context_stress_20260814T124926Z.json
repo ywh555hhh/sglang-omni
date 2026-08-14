@@ -1,0 +1,229 @@
+{
+  "started_utc": "2026-08-14T12:49:26.718290+00:00",
+  "model": "ernie-21b-a3b-wint4",
+  "model_info": {
+    "object": "list",
+    "data": [
+      {
+        "id": "ernie-21b-a3b-wint4",
+        "object": "model",
+        "created": 1786711741,
+        "owned_by": "FastDeploy",
+        "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+        "parent": null,
+        "max_model_len": 32768,
+        "permission": [
+          {
+            "id": "modelperm-bc9e8a88820a403b821e0a0223143fb4",
+            "object": "model_permission",
+            "created": 1786711741,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "gpu_final": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 449.48",
+  "cases": [
+    {
+      "name": "cold_8k",
+      "ok": true,
+      "wall_s": 0.684628076851368,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 19.95",
+      "result": {
+        "reps": 120,
+        "label": "cold_8k",
+        "status": 200,
+        "ok": true,
+        "latency_s": 0.6535925418138504,
+        "usage": {
+          "prompt_tokens": 7947,
+          "total_tokens": 7955,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 58.49",
+        "preview": "cold_8k 冷启动"
+      }
+    },
+    {
+      "name": "cold_16k",
+      "ok": true,
+      "wall_s": 1.1673422306776047,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 58.49",
+      "result": {
+        "reps": 240,
+        "label": "cold_16k",
+        "status": 200,
+        "ok": true,
+        "latency_s": 1.1385726630687714,
+        "usage": {
+          "prompt_tokens": 16108,
+          "total_tokens": 16116,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 368.45",
+        "preview": "在 cold_16k "
+      }
+    },
+    {
+      "name": "cold_24k",
+      "ok": true,
+      "wall_s": 1.8712317869067192,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 368.45",
+      "result": {
+        "reps": 360,
+        "label": "cold_24k",
+        "status": 200,
+        "ok": true,
+        "latency_s": 1.8517137616872787,
+        "usage": {
+          "prompt_tokens": 24148,
+          "total_tokens": 24156,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 430.85",
+        "preview": "在 cold_24k "
+      }
+    },
+    {
+      "name": "cold_30k",
+      "ok": true,
+      "wall_s": 2.469037525355816,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 430.85",
+      "result": {
+        "reps": 450,
+        "label": "cold_30k",
+        "status": 200,
+        "ok": true,
+        "latency_s": 2.436028942465782,
+        "usage": {
+          "prompt_tokens": 30178,
+          "total_tokens": 30186,
+          "completion_tokens": 8,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 435.49",
+        "preview": "cold_30k 冷"
+      }
+    },
+    {
+      "name": "cold_admission_4x_28k",
+      "ok": true,
+      "wall_s": 8.336578018963337,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 435.49",
+      "result": {
+        "workers": 4,
+        "wall_s": 8.336087346076965,
+        "ok_count": 4,
+        "statuses": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "latencies_s": [
+          8.291902422904968,
+          4.274193450808525,
+          6.083370365202427,
+          8.296715594828129
+        ],
+        "prompt_tokens": [
+          27746,
+          27746,
+          27746,
+          27746
+        ],
+        "cached_tokens": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "errors": []
+      }
+    },
+    {
+      "name": "cold_admission_5x_28k",
+      "ok": true,
+      "wall_s": 10.474422968924046,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 444.03",
+      "result": {
+        "workers": 5,
+        "wall_s": 10.473681703209877,
+        "ok_count": 5,
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "latencies_s": [
+          4.343286857008934,
+          6.13265161216259,
+          10.370458759367466,
+          8.509769394993782,
+          10.437091901898384
+        ],
+        "prompt_tokens": [
+          27746,
+          27746,
+          27746,
+          27746,
+          27746
+        ],
+        "cached_tokens": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "errors": []
+      }
+    }
+  ]
+}

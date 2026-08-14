@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "ts": "2026-08-14 15:05:32 +0000",
+    "gpu": "RTX 4090",
+    "model_path": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+    "runtime": "installed fastdeploy-gpu 2.5.0; v2.3/v2.4 representative feature toggles because old wheels unavailable from current Paddle stable index"
+  },
+  "experiments": {
+    "v23_prefix_on": {
+      "startup": {
+        "ok": true,
+        "startup_s": 106.08,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ernie21b-prefix-on",
+              "object": "model",
+              "created": 1786720041,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-dfb928023e54471d8d21c5451ae51466",
+                  "object": "model_permission",
+                  "created": 1786720041,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_ab_v23_v24/logs/prefix_on.log"
+      },
+      "gpu_after_start": "NVIDIA GeForce RTX 4090, 22528, 24564, 0, 56.30",
+      "first": {
+        "ok": true,
+        "status": 200,
+        "latency_s": 1.9172,
+        "body": {
+          "id": "chatcmpl-9a658dd6-60ff-4578-8de4-2952914a63fc",
+          "object": "chat.completion",
+          "created": 1786720041,
+          "model": "ernie21b-prefix-on",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "主要是对Fast",
+                "multimodal_content": null,
+                "reasoning_content": null,
+                "audio_content": null,
+                "tool_calls": null,
+                "prompt_token_ids": null,
+                "completion_token_ids": null,
+                "prompt_tokens": null,
+                "completion_tokens": null
+              },
+              "logprobs": null,
+              "draft_logprobs": null,
+              "prompt_logprobs": null,
+              "sampling_mask": null,
+              "finish_reason": "length",
+              "speculate_metrics": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 18914,
+            "total_tokens": 18918,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        }
+      },
+      "second": {
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.2905,
+        "body": {
+          "id": "chatcmpl-053e820e-e542-450c-8f12-9360d32b1e74",
+          "object": "chat.completion",
+          "created": 1786720043,
+          "model": "ernie21b-prefix-on",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "2.3",
+                "multimodal_content": null,
+                "reasoning_content": null,
+                "audio_content": null,
+                "tool_calls": null,
+                "prompt_token_ids": null,
+                "completion_token_ids": null,
+                "prompt_tokens": null,
+                "completion_tokens": null
+              },
+              "logprobs": null,
+              "draft_logprobs": null,
+              "prompt_logprobs": null,
+              "sampling_mask": null,
+              "finish_reason": "length",
+              "speculate_metrics": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 18914,
+            "total_tokens": 18918,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 18880,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        }
+      },
+      "gpu_after_requests": "NVIDIA GeForce RTX 4090, 22528, 24564, 100, 408.92",
+      "log_evidence": "\u001b[32m[2026-08-14 15:05:45,219] [    INFO]\u001b[0m - The current platform supports Flash Attention V3.\u001b[0m\n\u001b[32m[2026-08-14 15:05:45,908] [    INFO]\u001b[0m - use FastDeploy DeepGEMM\u001b[0m\n\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]INFO     2026-08-14 15:07:14,791 41080 cuda.py[line:59] Using APPEND ATTN backend.\nINFO     2026-08-14 15:07:18,831 41080 engine.py[line:220] Detected 2211 gpu blocks and 0 cpu blocks in cache (block size: 64).\nINFO     2026-08-14 15:07:18,831 41080 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 32768\n[2026-08-14 15:07:21] [41080] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:07:21] [41080] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:07:22] [41080] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2530, #cached-token: 0, token usage: 0.13, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:07:23] [41080] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 34, #cached-token: 18880, token usage: 0.13, #running-req: 1, #queue-req: 0, \n"
+    },
+    "v23_prefix_off": {
+      "startup": {
+        "ok": true,
+        "startup_s": 105.02,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ernie21b-prefix-off",
+              "object": "model",
+              "created": 1786720151,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-13b87aefea4949d7bdad880220513466",
+                  "object": "model_permission",
+                  "created": 1786720151,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_ab_v23_v24/logs/prefix_off.log"
+      },
+      "gpu_after_start": "NVIDIA GeForce RTX 4090, 22528, 24564, 0, 55.66",
+      "first": {
+        "ok": true,
+        "status": 200,
+        "latency_s": 1.392,
+        "body": {
+          "id": "chatcmpl-6eecaefa-e797-426c-a0cc-eb8cc28ecea2",
+          "object": "chat.completion",
+          "created": 1786720152,
+          "model": "ernie21b-prefix-off",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "主要是对Fast",
+                "multimodal_content": null,
+                "reasoning_content": null,
+                "audio_content": null,
+                "tool_calls": null,
+                "prompt_token_ids": null,
+                "completion_token_ids": null,
+                "prompt_tokens": null,
+                "completion_tokens": null
+              },
+              "logprobs": null,
+              "draft_logprobs": null,
+              "prompt_logprobs": null,
+              "sampling_mask": null,
+              "finish_reason": "length",
+              "speculate_metrics": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 18914,
+            "total_tokens": 18918,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        }
+      },
+      "second": {
+        "ok": true,
+        "status": 200,
+        "latency_s": 1.4068,
+        "body": {
+          "id": "chatcmpl-f11ca406-4fba-4641-8bdd-1965dd08f793",
+          "object": "chat.completion",
+          "created": 1786720153,
+          "model": "ernie21b-prefix-off",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": " (Note:",
+                "multimodal_content": null,
+                "reasoning_content": null,
+                "audio_content": null,
+                "tool_calls": null,
+                "prompt_token_ids": null,
+                "completion_token_ids": null,
+                "prompt_tokens": null,
+                "completion_tokens": null
+              },
+              "logprobs": null,
+              "draft_logprobs": null,
+              "prompt_logprobs": null,
+              "sampling_mask": null,
+              "finish_reason": "length",
+              "speculate_metrics": null
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 18914,
+            "total_tokens": 18918,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        }
+      },
+      "gpu_after_requests": "NVIDIA GeForce RTX 4090, 22528, 24564, 100, 419.99",
+      "log_evidence": "\u001b[32m[2026-08-14 15:07:37,100] [    INFO]\u001b[0m - The current platform supports Flash Attention V3.\u001b[0m\n\u001b[32m[2026-08-14 15:07:37,908] [    INFO]\u001b[0m - use FastDeploy DeepGEMM\u001b[0m\nINFO     2026-08-14 15:09:09,104 41738 engine.py[line:220] Detected 2211 gpu blocks and 0 cpu blocks in cache (block size: 64).\nINFO     2026-08-14 15:09:09,104 41738 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 32768\n[2026-08-14 15:09:12] [41738] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:09:12] [41738] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:09:12] [41738] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2530, #cached-token: 0, token usage: 0.13, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:09:13] [41738] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:09:13] [41738] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:09:13] [41738] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2530, #cached-token: 0, token usage: 0.13, #running-req: 1, #queue-req: 0, \n"
+    },
+    "v24_logprob_8k": {
+      "startup": {
+        "ok": true,
+        "startup_s": 105.46,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "ernie21b-logprob-8k",
+              "object": "model",
+              "created": 1786720263,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 8192,
+              "permission": [
+                {
+                  "id": "modelperm-d8563c2e00d1406e9c214d740fa4947e",
+                  "object": "model_permission",
+                  "created": 1786720263,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_ab_v23_v24/logs/logprob8k.log"
+      },
+      "gpu_after_start": "NVIDIA GeForce RTX 4090, 21600, 24564, 0, 55.36",
+      "chat_plain": {
+        "ok": false,
+        "status": null,
+        "latency_s": 45.0466,
+        "error": "TimeoutError('timed out')"
+      },
+      "completion_logprobs": {
+        "ok": false,
+        "status": null,
+        "latency_s": 45.045,
+        "error": "TimeoutError('timed out')"
+      },
+      "chat_logprobs_probe": {
+        "ok": false,
+        "status": null,
+        "latency_s": 45.0202,
+        "error": "TimeoutError('timed out')"
+      },
+      "gpu_after_requests": "NVIDIA GeForce RTX 4090, 21600, 24564, 0, 20.03",
+      "log_evidence": "\u001b[32m[2026-08-14 15:09:28,706] [    INFO]\u001b[0m - use FastDeploy DeepGEMM\u001b[0m\n\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]INFO     2026-08-14 15:10:57,583 42286 cuda.py[line:59] Using APPEND ATTN backend.\nINFO     2026-08-14 15:11:00,588 42286 engine.py[line:220] Detected 1943 gpu blocks and 0 cpu blocks in cache (block size: 64).\nINFO     2026-08-14 15:11:00,588 42286 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 8192\n[2026-08-14 15:11:03] [42830] [INFO] 127.0.0.1:49078 - \"GET /v1/models HTTP/1.1\" 200\n"
+    }
+  }
+}

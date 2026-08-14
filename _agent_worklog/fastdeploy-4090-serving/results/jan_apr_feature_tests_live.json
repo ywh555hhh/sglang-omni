@@ -1,0 +1,236 @@
+{
+  "model": {
+    "object": "list",
+    "data": [
+      {
+        "id": "ernie-21b-a3b-wint4",
+        "object": "model",
+        "created": 1786714761,
+        "owned_by": "FastDeploy",
+        "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+        "parent": null,
+        "max_model_len": 32768,
+        "permission": [
+          {
+            "id": "modelperm-3cc251e3bacd47f79b740e7208e727f4",
+            "object": "model_permission",
+            "created": 1786714761,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "metrics_present": [
+    "fastdeploy:time_to_first_token_seconds",
+    "fastdeploy:time_per_output_token_seconds",
+    "fastdeploy:request_inference_time_seconds",
+    "fastdeploy:request_queue_time_seconds",
+    "fastdeploy:request_prefill_time_seconds",
+    "fastdeploy:request_decode_time_seconds",
+    "fastdeploy:request_generation_tokens",
+    "fastdeploy:e2e_request_latency_seconds",
+    "fastdeploy:request_params_max_tokens",
+    "fastdeploy:request_prompt_tokens",
+    "fastdeploy:request_token_ratio",
+    "fastdeploy:generation_tokens_total",
+    "fastdeploy:request_success_total",
+    "fastdeploy:prefix_cache_token_num_total",
+    "fastdeploy:prefix_gpu_cache_token_num_total",
+    "fastdeploy:prefix_cpu_cache_token_num_total",
+    "fastdeploy:prefix_ssd_cache_token_num_total",
+    "fastdeploy:requests_number_total",
+    "fastdeploy:send_cache_failed_num_total",
+    "fastdeploy:prompt_tokens_total",
+    "fastdeploy:cache_config_info",
+    "fastdeploy:num_requests_running",
+    "fastdeploy:num_requests_waiting",
+    "fastdeploy:gpu_cache_usage_perc",
+    "fastdeploy:batch_size",
+    "fastdeploy:max_batch_size",
+    "fastdeploy:available_gpu_block_num",
+    "fastdeploy:free_gpu_block_num",
+    "fastdeploy:max_gpu_block_num",
+    "fastdeploy:max_cpu_block_num",
+    "fastdeploy:available_gpu_resource",
+    "fastdeploy:first_token_latency",
+    "fastdeploy:infer_latency",
+    "fastdeploy:available_batch_size",
+    "fastdeploy:hit_req_rate",
+    "fastdeploy:hit_token_rate",
+    "fastdeploy:cpu_hit_token_rate",
+    "fastdeploy:gpu_hit_token_rate"
+  ],
+  "tests": [
+    {
+      "name": "return_token_ids",
+      "status": 200,
+      "ok": true,
+      "latency_s": 0.08619274199008942,
+      "body": {
+        "id": "chatcmpl-054ab07b-088b-49d6-bd62-bc0717728f5c",
+        "object": "chat.completion",
+        "created": 1786714761,
+        "model": "ernie-21b-a3b-wint4",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "FastDeploy API feature test",
+              "multimodal_content": null,
+              "reasoning_content": null,
+              "audio_content": null,
+              "tool_calls": null,
+              "prompt_token_ids": [
+                100273,
+                2969,
+                93963,
+                69705,
+                10035,
+                31282,
+                94035,
+                25566,
+                44534,
+                4064,
+                5930,
+                1167,
+                93977,
+                23,
+                92267,
+                93963,
+                93919
+              ],
+              "completion_token_ids": [
+                25566,
+                44534,
+                4064,
+                5930,
+                1167,
+                2
+              ],
+              "prompt_tokens": "<|begin_of_sentence|>User: 只输出一句话：FastDeploy API feature test。\nAssistant: ",
+              "completion_tokens": "FastDeploy API feature test"
+            },
+            "logprobs": null,
+            "draft_logprobs": null,
+            "prompt_logprobs": null,
+            "sampling_mask": null,
+            "finish_reason": "stop",
+            "speculate_metrics": null
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 17,
+          "total_tokens": 23,
+          "completion_tokens": 6,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "stop_string",
+      "status": 200,
+      "ok": true,
+      "latency_s": 0.07939762622117996,
+      "body": {
+        "id": "chatcmpl-ab04363f-c873-4895-9433-b9bf7048189d",
+        "object": "chat.completion",
+        "created": 1786714761,
+        "model": "ernie-21b-a3b-wint4",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "FastDeploy API feature test</s>",
+              "multimodal_content": null,
+              "reasoning_content": null,
+              "audio_content": null,
+              "tool_calls": null,
+              "prompt_token_ids": [
+                100273,
+                2969,
+                93963,
+                69705,
+                10035,
+                31282,
+                94035,
+                25566,
+                44534,
+                4064,
+                5930,
+                1167,
+                93977,
+                23,
+                92267,
+                93963,
+                93919
+              ],
+              "completion_token_ids": [
+                25566,
+                44534,
+                4064,
+                5930,
+                1167,
+                2
+              ],
+              "prompt_tokens": "<|begin_of_sentence|>User: 只输出一句话：FastDeploy API feature test。\nAssistant: ",
+              "completion_tokens": "FastDeploy API feature test</s>"
+            },
+            "logprobs": null,
+            "draft_logprobs": null,
+            "prompt_logprobs": null,
+            "sampling_mask": null,
+            "finish_reason": "stop",
+            "speculate_metrics": null
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 17,
+          "total_tokens": 23,
+          "completion_tokens": 6,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "top_logprobs_without_enable",
+      "status": 500,
+      "ok": false,
+      "latency_s": 0.0034230947494506836,
+      "body": {
+        "error": {
+          "message": "Logprobs is disabled, please enable it in startup config.",
+          "type": "invalid_request_error",
+          "param": "logprobs",
+          "code": null
+        }
+      }
+    }
+  ]
+}

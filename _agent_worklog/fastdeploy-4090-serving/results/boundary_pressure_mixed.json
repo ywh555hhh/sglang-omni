@@ -1,0 +1,2119 @@
+{
+  "meta": {
+    "ts": "2026-08-14 16:03:07 +0000",
+    "block_size": 64,
+    "experiments": [
+      "prefix_boundary",
+      "kv_pressure",
+      "high_concurrency_mixed"
+    ]
+  },
+  "prefix_boundary": {
+    "startup": {
+      "ok": true,
+      "startup_s": 104.97,
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "boundary_prefix_on_chunk_on",
+            "object": "model",
+            "created": 1786723495,
+            "owned_by": "FastDeploy",
+            "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+            "parent": null,
+            "max_model_len": 32768,
+            "permission": [
+              {
+                "id": "modelperm-f35a5294d664476f97eaac44982d2006",
+                "object": "model_permission",
+                "created": 1786723495,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/boundary_prefix_on_chunk_on.log",
+      "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_boundary_prefix_on_chunk_on.sh"
+    },
+    "cases": [
+      {
+        "label": "exact_same_first",
+        "ok": true,
+        "status": 200,
+        "latency_s": 1.4496,
+        "prompt_tokens": 17115,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "case": "exact_same"
+      },
+      {
+        "label": "exact_same_second",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.2296,
+        "prompt_tokens": 17115,
+        "cached_tokens": 17088,
+        "completion_tokens": 4,
+        "case": "exact_same"
+      },
+      {
+        "label": "same_prefix_suffix_A",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.2656,
+        "prompt_tokens": 17112,
+        "cached_tokens": 17088,
+        "completion_tokens": 2,
+        "case": "suffix_change"
+      },
+      {
+        "label": "same_prefix_suffix_B",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.237,
+        "prompt_tokens": 17112,
+        "cached_tokens": 17088,
+        "completion_tokens": 4,
+        "case": "suffix_change"
+      },
+      {
+        "label": "mid_change_warm",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.9389,
+        "prompt_tokens": 17120,
+        "cached_tokens": 6592,
+        "completion_tokens": 4,
+        "case": "mid_change"
+      },
+      {
+        "label": "mid_change_probe",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.9388,
+        "prompt_tokens": 17121,
+        "cached_tokens": 6656,
+        "completion_tokens": 4,
+        "case": "mid_change"
+      },
+      {
+        "label": "boundary_96_warm",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.0889,
+        "prompt_tokens": 1840,
+        "cached_tokens": 1792,
+        "completion_tokens": 4,
+        "case": "block_boundary",
+        "reps": 96
+      },
+      {
+        "label": "boundary_96_probe",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.0818,
+        "prompt_tokens": 1840,
+        "cached_tokens": 1792,
+        "completion_tokens": 4,
+        "case": "block_boundary",
+        "reps": 96
+      },
+      {
+        "label": "boundary_100_warm",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.0864,
+        "prompt_tokens": 1917,
+        "cached_tokens": 1856,
+        "completion_tokens": 4,
+        "case": "block_boundary",
+        "reps": 100
+      },
+      {
+        "label": "boundary_100_probe",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.0853,
+        "prompt_tokens": 1917,
+        "cached_tokens": 1856,
+        "completion_tokens": 4,
+        "case": "block_boundary",
+        "reps": 100
+      },
+      {
+        "label": "boundary_104_warm",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.1314,
+        "prompt_tokens": 1993,
+        "cached_tokens": 1920,
+        "completion_tokens": 4,
+        "case": "block_boundary",
+        "reps": 104
+      },
+      {
+        "label": "boundary_104_probe",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.08,
+        "prompt_tokens": 1993,
+        "cached_tokens": 1984,
+        "completion_tokens": 4,
+        "case": "block_boundary",
+        "reps": 104
+      },
+      {
+        "label": "boundary_108_warm",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.0869,
+        "prompt_tokens": 2069,
+        "cached_tokens": 2048,
+        "completion_tokens": 4,
+        "case": "block_boundary",
+        "reps": 108
+      },
+      {
+        "label": "boundary_108_probe",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.0903,
+        "prompt_tokens": 2069,
+        "cached_tokens": 2048,
+        "completion_tokens": 4,
+        "case": "block_boundary",
+        "reps": 108
+      }
+    ],
+    "log_evidence": "INFO     2026-08-14 16:04:53,447 49456 engine.py[line:220] Detected 2202 gpu blocks and 0 cpu blocks in cache (block size: 64).\nINFO     2026-08-14 16:04:53,447 49456 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 32768\n[2026-08-14 16:04:56] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:04:56] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:04:56] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 731, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:04:57] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 27, #cached-token: 17088, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:04:57] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 24, #cached-token: 17088, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:04:58] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 24, #cached-token: 17088, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:04:58] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 6592, token usage: 0.18, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:04:58] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2336, #cached-token: 6592, token usage: 0.20, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:04:59] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 6656, token usage: 0.25, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:04:59] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2273, #cached-token: 6656, token usage: 0.27, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:05:00] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 48, #cached-token: 1792, token usage: 0.27, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:05:00] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 48, #cached-token: 1792, token usage: 0.27, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:05:00] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 61, #cached-token: 1856, token usage: 0.27, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:05:00] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 61, #cached-token: 1856, token usage: 0.27, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:05:00] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 73, #cached-token: 1920, token usage: 0.27, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:05:00] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 9, #cached-token: 1984, token usage: 0.27, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:05:00] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 21, #cached-token: 2048, token usage: 0.27, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:05:00] [49456] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 21, #cached-token: 2048, token usage: 0.27, #running-req: 1, #queue-req: 0, \n"
+  },
+  "kv_pressure": {
+    "startup": {
+      "ok": true,
+      "startup_s": 105.01,
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "kv_pressure_prefix_on",
+            "object": "model",
+            "created": 1786723608,
+            "owned_by": "FastDeploy",
+            "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+            "parent": null,
+            "max_model_len": 32768,
+            "permission": [
+              {
+                "id": "modelperm-e2d23b5135d14504b24b887547bf2f31",
+                "object": "model_permission",
+                "created": 1786723608,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/kv_pressure_prefix_on.log",
+      "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_kv_pressure_prefix_on.sh"
+    },
+    "steps": [
+      {
+        "label": "target_warm",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8069,
+        "prompt_tokens": 8412,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "target"
+      },
+      {
+        "label": "target_immediate_hit",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.1146,
+        "prompt_tokens": 8414,
+        "cached_tokens": 8384,
+        "completion_tokens": 4,
+        "phase": "target"
+      },
+      {
+        "label": "flood_unique_01",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.7858,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 1
+      },
+      {
+        "label": "flood_unique_02",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8396,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 2
+      },
+      {
+        "label": "flood_unique_03",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8374,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 3
+      },
+      {
+        "label": "flood_unique_04",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8295,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 4
+      },
+      {
+        "label": "flood_unique_05",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8399,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 5
+      },
+      {
+        "label": "flood_unique_06",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.801,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 6
+      },
+      {
+        "label": "flood_unique_07",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8024,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 7
+      },
+      {
+        "label": "flood_unique_08",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.839,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 8
+      },
+      {
+        "label": "flood_unique_09",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.7981,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 9
+      },
+      {
+        "label": "flood_unique_10",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8355,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 10
+      },
+      {
+        "label": "flood_unique_11",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.7971,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 11
+      },
+      {
+        "label": "flood_unique_12",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8372,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 12
+      },
+      {
+        "label": "flood_unique_13",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8538,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 2,
+        "phase": "flood",
+        "i": 13
+      },
+      {
+        "label": "flood_unique_14",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8759,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 14
+      },
+      {
+        "label": "flood_unique_15",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8166,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 15
+      },
+      {
+        "label": "flood_unique_16",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8206,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 16
+      },
+      {
+        "label": "flood_unique_17",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8199,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 17
+      },
+      {
+        "label": "flood_unique_18",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8599,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 18
+      },
+      {
+        "label": "flood_unique_19",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.867,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 19
+      },
+      {
+        "label": "flood_unique_20",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8589,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 20
+      },
+      {
+        "label": "flood_unique_21",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.819,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 21
+      },
+      {
+        "label": "flood_unique_22",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8225,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 22
+      },
+      {
+        "label": "flood_unique_23",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8288,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 23
+      },
+      {
+        "label": "flood_unique_24",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.8745,
+        "prompt_tokens": 11611,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "flood",
+        "i": 24
+      },
+      {
+        "label": "target_after_pressure",
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.6456,
+        "prompt_tokens": 8414,
+        "cached_tokens": 0,
+        "completion_tokens": 4,
+        "phase": "target_after_pressure"
+      }
+    ],
+    "log_evidence": "INFO     2026-08-14 16:05:11,464 50112 args_utils.py[line:626] Parameter `cache_queue_port` is not specified, found available ports for possible use: [62748]\nINFO     2026-08-14 16:06:46,302 50112 engine.py[line:220] Detected 2202 gpu blocks and 0 cpu blocks in cache (block size: 64).\nINFO     2026-08-14 16:06:47,389 50687 args_utils.py[line:626] Parameter `cache_queue_port` is not specified, found available ports for possible use: [54036]\n[2026-08-14 16:06:48] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:49] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 220, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:49] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 30, #cached-token: 8384, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:49] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:49] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.14, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:50] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.20, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:50] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.22, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:51] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.28, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:51] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.31, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:52] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.36, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:52] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.39, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:53] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.45, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:53] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.47, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:54] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.53, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:54] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.55, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:54] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.61, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:54] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.64, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:55] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.69, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:55] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.72, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:56] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.78, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:56] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.80, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:57] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.86, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:57] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.88, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:58] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.94, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:58] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.96, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:58] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.96, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:58] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:59] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:06:59] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:00] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:00] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:01] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:01] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:02] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:02] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:03] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:03] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:03] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:04] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:04] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:04] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.99, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:05] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:05] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:06] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:06] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:07] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:07] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:08] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:08] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:09] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:09] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 3419, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:09] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n[2026-08-14 16:07:09] [50112] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 222, #cached-token: 0, token usage: 0.98, #running-req: 1, #queue-req: 0, \n"
+  },
+  "high_concurrency_mixed": {
+    "chunk_on": {
+      "startup": {
+        "ok": true,
+        "startup_s": 104.24,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "high_conc_chunk_on",
+              "object": "model",
+              "created": 1786723737,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-f531d33c6b3e460eb53d9a8b77e24787",
+                  "object": "model_permission",
+                  "created": 1786723737,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/high_conc_chunk_on.log",
+        "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_high_conc_chunk_on.sh"
+      },
+      "trials": [
+        {
+          "short_n": 8,
+          "trial": 1,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1738,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1743,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1959,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2199,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2403,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2455,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2518,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.258,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.2239,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.2199,
+          "short_p95_latency_s": 2.2518
+        },
+        {
+          "short_n": 8,
+          "trial": 2,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1267,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1671,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1308,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1806,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2008,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2139,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2052,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2188,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1742,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.1805,
+          "short_p95_latency_s": 2.2139
+        },
+        {
+          "short_n": 8,
+          "trial": 3,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.13,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1556,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1843,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1377,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2098,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2167,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2228,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2287,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1773,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.1857,
+          "short_p95_latency_s": 2.2228
+        },
+        {
+          "short_n": 16,
+          "trial": 1,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1313,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1644,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.141,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.186,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2299,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2077,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2497,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2723,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_8",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2939,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_9",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3104,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_10",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3321,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_11",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.352,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_12",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3711,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_13",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3802,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_14",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3855,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_15",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3913,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1794,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.2749,
+          "short_p95_latency_s": 2.3855
+        },
+        {
+          "short_n": 16,
+          "trial": 2,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1277,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1921,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1692,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1378,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2127,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.255,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2314,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.271,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_8",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2944,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_9",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3164,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_10",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3358,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_11",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.355,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_12",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.376,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_13",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.383,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_14",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3895,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_15",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3957,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1765,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.2777,
+          "short_p95_latency_s": 2.3895
+        },
+        {
+          "short_n": 16,
+          "trial": 3,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1207,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1438,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1732,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1976,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2223,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2528,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.272,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2996,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_8",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3168,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_9",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3006,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 2
+            },
+            {
+              "label": "short_10",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3637,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_11",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3873,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_12",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4055,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_13",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4182,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_14",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4189,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_15",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4237,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1706,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.2948,
+          "short_p95_latency_s": 2.4189
+        }
+      ],
+      "log_evidence": "INFO     2026-08-14 16:08:55,208 50824 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 32768\n[2026-08-14 16:08:57] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:08:58] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:08:58] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:08:59] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 7, \n[2026-08-14 16:08:59] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 6, \n[2026-08-14 16:08:59] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 5, \n[2026-08-14 16:08:59] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:08:59] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 3, \n[2026-08-14 16:09:00] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 6, #queue-req: 2, \n[2026-08-14 16:09:00] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:09:00] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:09:00] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:09:00] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:09:00] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:09:01] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 7, \n[2026-08-14 16:09:02] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 6, \n[2026-08-14 16:09:02] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 5, \n[2026-08-14 16:09:02] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:09:02] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 3, \n[2026-08-14 16:09:02] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 6, #queue-req: 2, \n[2026-08-14 16:09:02] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:09:02] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:09:02] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:09:02] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:09:03] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:09:03] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 7, \n[2026-08-14 16:09:04] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 6, \n[2026-08-14 16:09:04] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 5, \n[2026-08-14 16:09:04] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:09:04] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 3, \n[2026-08-14 16:09:04] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 6, #queue-req: 2, \n[2026-08-14 16:09:04] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:09:04] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:09:04] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:09:04] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:09:05] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:09:05] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 15, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 14, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 13, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 12, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 11, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 6, #queue-req: 10, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 9, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 8, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 7, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 6, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 5, \n[2026-08-14 16:09:06] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:09:07] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 3, \n[2026-08-14 16:09:07] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 2, \n[2026-08-14 16:09:07] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:09:07] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:09:07] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 9, \n[2026-08-14 16:09:07] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:09:07] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:09:08] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 15, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 14, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 13, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 12, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 11, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 6, #queue-req: 10, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 9, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 8, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 7, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 6, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 5, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 3, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 2, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 15, \n[2026-08-14 16:09:09] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:09:10] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:09:10] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 15, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 14, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 13, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 12, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 11, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 10, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 9, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 8, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 7, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 6, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 5, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 4, #queue-req: 3, \n[2026-08-14 16:09:11] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 4, #queue-req: 2, \n[2026-08-14 16:09:12] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:09:12] [50824] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n"
+    },
+    "chunk_off": {
+      "startup": {
+        "ok": true,
+        "startup_s": 104.29,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "high_conc_chunk_off",
+              "object": "model",
+              "created": 1786723859,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-07ee28ce510748a58656252d7f598050",
+                  "object": "model_permission",
+                  "created": 1786723859,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/high_conc_chunk_off.log",
+        "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_high_conc_chunk_off.sh"
+      },
+      "trials": [
+        {
+          "short_n": 8,
+          "trial": 1,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2226,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2233,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2648,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2487,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2869,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2973,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3009,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3073,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.2744,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.269,
+          "short_p95_latency_s": 2.3009
+        },
+        {
+          "short_n": 8,
+          "trial": 2,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1285,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1692,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1472,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2099,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1899,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.216,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2226,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2292,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1774,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.1891,
+          "short_p95_latency_s": 2.2226
+        },
+        {
+          "short_n": 8,
+          "trial": 3,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1506,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1318,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1734,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1943,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2215,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2265,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2287,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.235,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1801,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.1952,
+          "short_p95_latency_s": 2.2287
+        },
+        {
+          "short_n": 16,
+          "trial": 1,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1328,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1704,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1483,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1923,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2157,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2423,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.262,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2847,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_8",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.333,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_9",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3121,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_10",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.354,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_11",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3954,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_12",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3718,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_13",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4034,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_14",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4086,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_15",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4142,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1807,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.2901,
+          "short_p95_latency_s": 2.4086
+        },
+        {
+          "short_n": 16,
+          "trial": 2,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1334,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1436,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1759,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.194,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2106,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.238,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2584,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2808,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_8",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3225,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_9",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2596,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 2
+            },
+            {
+              "label": "short_10",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3686,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_11",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3473,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_12",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3906,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_13",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3956,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_14",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.402,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_15",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4081,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1808,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.2831,
+          "short_p95_latency_s": 2.402
+        },
+        {
+          "short_n": 16,
+          "trial": 3,
+          "shorts": [
+            {
+              "label": "short_0",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1318,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_1",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1483,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_2",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1684,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_3",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.1881,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_4",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2172,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_5",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.237,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_6",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2563,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_7",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.2851,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_8",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3258,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_9",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3041,
+              "prompt_tokens": 22,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_10",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3446,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_11",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3689,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_12",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3962,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_13",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.3893,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_14",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4021,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            },
+            {
+              "label": "short_15",
+              "ok": true,
+              "status": 200,
+              "latency_s": 2.4078,
+              "prompt_tokens": 23,
+              "cached_tokens": 0,
+              "completion_tokens": 4
+            }
+          ],
+          "long": {
+            "label": "long",
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.1786,
+            "prompt_tokens": 26415,
+            "cached_tokens": 0,
+            "completion_tokens": 4
+          },
+          "short_avg_latency_s": 2.2857,
+          "short_p95_latency_s": 2.4021
+        }
+      ],
+      "log_evidence": "INFO     2026-08-14 16:10:54,071 51457 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 32768\n[2026-08-14 16:10:59] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 4, \n[2026-08-14 16:10:59] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:11:00] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:11:00] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 7, \n[2026-08-14 16:11:01] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 6, \n[2026-08-14 16:11:01] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 5, \n[2026-08-14 16:11:01] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:11:01] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 3, \n[2026-08-14 16:11:01] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 7, #queue-req: 2, \n[2026-08-14 16:11:01] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:11:01] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:11:02] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:11:02] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:11:02] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:11:03] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 7, \n[2026-08-14 16:11:03] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 6, \n[2026-08-14 16:11:03] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 5, \n[2026-08-14 16:11:03] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:11:04] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 3, \n[2026-08-14 16:11:04] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 2, \n[2026-08-14 16:11:04] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:11:04] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:11:04] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:11:04] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:11:04] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:11:05] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 7, \n[2026-08-14 16:11:06] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 6, \n[2026-08-14 16:11:06] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 5, \n[2026-08-14 16:11:06] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:11:06] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 3, \n[2026-08-14 16:11:06] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 6, #queue-req: 2, \n[2026-08-14 16:11:06] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:11:06] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:11:06] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 1, \n[2026-08-14 16:11:06] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:11:07] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:11:07] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 15, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 14, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 13, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 12, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 11, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 10, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 9, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 8, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 7, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 6, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 5, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 3, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 2, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:11:08] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:11:09] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 8, \n[2026-08-14 16:11:09] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:11:09] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:11:10] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 15, \n[2026-08-14 16:11:10] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 14, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 13, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 12, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 11, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 6, #queue-req: 10, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 9, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 8, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 6, #queue-req: 7, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 6, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 5, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 4, #queue-req: 3, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 2, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 11, \n[2026-08-14 16:11:11] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:11:12] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 16, \n[2026-08-14 16:11:12] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 2, #new-token: 1861, #cached-token: 0, token usage: 0.19, #running-req: 2, #queue-req: 15, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 3, #queue-req: 14, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 4, #queue-req: 13, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 5, #queue-req: 12, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.19, #running-req: 6, #queue-req: 11, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 10, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 9, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 8, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 7, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 22, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 6, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 5, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 4, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 3, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 2, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 1, \n[2026-08-14 16:11:13] [51457] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 23, #cached-token: 0, token usage: 0.00, #running-req: 5, #queue-req: 0, \n"
+    }
+  }
+}

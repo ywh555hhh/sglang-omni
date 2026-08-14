@@ -1,0 +1,216 @@
+{
+  "started_utc": "2026-08-14T12:46:58.807922+00:00",
+  "model": "ernie-21b-a3b-wint4",
+  "model_info": {
+    "object": "list",
+    "data": [
+      {
+        "id": "ernie-21b-a3b-wint4",
+        "object": "model",
+        "created": 1786711616,
+        "owned_by": "FastDeploy",
+        "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+        "parent": null,
+        "max_model_len": 32768,
+        "permission": [
+          {
+            "id": "modelperm-a579627f5b0140a8af12396f8959cabd",
+            "object": "model_permission",
+            "created": 1786711616,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "gpu_final": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 124.29",
+  "cases": [
+    {
+      "name": "cold_8k",
+      "ok": true,
+      "wall_s": 1.3437157049775124,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 19.46",
+      "result": {
+        "reps": 240,
+        "label": "cold_8k",
+        "status": 200,
+        "ok": true,
+        "latency_s": 1.3148209154605865,
+        "usage": {
+          "prompt_tokens": 16348,
+          "total_tokens": 16360,
+          "completion_tokens": 12,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 402.99",
+        "preview": "在 cold_8k 冷启动场景中，"
+      }
+    },
+    {
+      "name": "cold_16k",
+      "ok": false,
+      "wall_s": 0.11676735430955887,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 402.99",
+      "result": {
+        "reps": 480,
+        "label": "cold_16k",
+        "status": 500,
+        "ok": false,
+        "latency_s": 0.08925844728946686,
+        "usage": {},
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 402.99",
+        "error": {
+          "error": {
+            "message": "request[chatcmpl-7892a6d1-9ea4-463c-b121-761baf36323f] generator error: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768), Traceback (most recent call last):\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/openai/serving_chat.py\", line 156, in create_chat_completion\n    prompt_token_ids = await self.engine_client.format_and_add_data(current_req_dict)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 279, in format_and_add_data\n    await self.add_requests(request)\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 333, in add_requests\n    raise EngineError(error_msg, error_code=400)\nfastdeploy.utils.EngineError: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768)\n",
+            "type": "invalid_request_error",
+            "param": null,
+            "code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "cold_25k",
+      "ok": false,
+      "wall_s": 0.15151438117027283,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 402.99",
+      "result": {
+        "reps": 720,
+        "label": "cold_25k",
+        "status": 500,
+        "ok": false,
+        "latency_s": 0.12338090687990189,
+        "usage": {},
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 402.99",
+        "error": {
+          "error": {
+            "message": "request[chatcmpl-1f0d6eec-b546-4dad-b766-39b393da0723] generator error: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768), Traceback (most recent call last):\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/openai/serving_chat.py\", line 156, in create_chat_completion\n    prompt_token_ids = await self.engine_client.format_and_add_data(current_req_dict)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 279, in format_and_add_data\n    await self.add_requests(request)\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 333, in add_requests\n    raise EngineError(error_msg, error_code=400)\nfastdeploy.utils.EngineError: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768)\n",
+            "type": "invalid_request_error",
+            "param": null,
+            "code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "cold_29k",
+      "ok": false,
+      "wall_s": 0.17375750839710236,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 402.99",
+      "result": {
+        "reps": 900,
+        "label": "cold_29k",
+        "status": 500,
+        "ok": false,
+        "latency_s": 0.14635825157165527,
+        "usage": {},
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 286.11",
+        "error": {
+          "error": {
+            "message": "request[chatcmpl-9541e3e5-e5e1-480a-a5a6-7fd8f74db699] generator error: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768), Traceback (most recent call last):\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/openai/serving_chat.py\", line 156, in create_chat_completion\n    prompt_token_ids = await self.engine_client.format_and_add_data(current_req_dict)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 279, in format_and_add_data\n    await self.add_requests(request)\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 333, in add_requests\n    raise EngineError(error_msg, error_code=400)\nfastdeploy.utils.EngineError: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768)\n",
+            "type": "invalid_request_error",
+            "param": null,
+            "code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "cold_admission_5x_29k",
+      "ok": true,
+      "wall_s": 0.75013667345047,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 286.11",
+      "result": {
+        "workers": 5,
+        "wall_s": 0.7482658252120018,
+        "ok_count": 0,
+        "statuses": [
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "latencies_s": [
+          0.4365295022726059,
+          0.1565842404961586,
+          0.42601708322763443,
+          0.7019190937280655,
+          0.7003752291202545
+        ],
+        "prompt_tokens": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cached_tokens": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": [
+          {
+            "error": {
+              "message": "request[chatcmpl-e4e948b2-d987-450d-ad9b-b7df2f8a5928] generator error: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768), Traceback (most recent call last):\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/openai/serving_chat.py\", line 156, in create_chat_completion\n    prompt_token_ids = await self.engine_client.format_and_add_data(current_req_dict)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 279, in format_and_add_data\n    await self.add_requests(request)\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 333, in add_requests\n    raise EngineError(error_msg, error_code=400)\nfastdeploy.utils.EngineError: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768)\n",
+              "type": "invalid_request_error",
+              "param": null,
+              "code": null
+            }
+          },
+          {
+            "error": {
+              "message": "request[chatcmpl-9c4c8c2e-faed-4593-9bc9-3741a74c8747] generator error: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768), Traceback (most recent call last):\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/openai/serving_chat.py\", line 156, in create_chat_completion\n    prompt_token_ids = await self.engine_client.format_and_add_data(current_req_dict)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 279, in format_and_add_data\n    await self.add_requests(request)\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 333, in add_requests\n    raise EngineError(error_msg, error_code=400)\nfastdeploy.utils.EngineError: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768)\n",
+              "type": "invalid_request_error",
+              "param": null,
+              "code": null
+            }
+          },
+          {
+            "error": {
+              "message": "request[chatcmpl-2702f2c6-120b-4607-95f3-c19ea26f192c] generator error: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768), Traceback (most recent call last):\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/openai/serving_chat.py\", line 156, in create_chat_completion\n    prompt_token_ids = await self.engine_client.format_and_add_data(current_req_dict)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 279, in format_and_add_data\n    await self.add_requests(request)\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 333, in add_requests\n    raise EngineError(error_msg, error_code=400)\nfastdeploy.utils.EngineError: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768)\n",
+              "type": "invalid_request_error",
+              "param": null,
+              "code": null
+            }
+          },
+          {
+            "error": {
+              "message": "request[chatcmpl-7a577878-e88b-4fba-9b7d-325a3b346451] generator error: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768), Traceback (most recent call last):\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/openai/serving_chat.py\", line 156, in create_chat_completion\n    prompt_token_ids = await self.engine_client.format_and_add_data(current_req_dict)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 279, in format_and_add_data\n    await self.add_requests(request)\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 333, in add_requests\n    raise EngineError(error_msg, error_code=400)\nfastdeploy.utils.EngineError: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768)\n",
+              "type": "invalid_request_error",
+              "param": null,
+              "code": null
+            }
+          },
+          {
+            "error": {
+              "message": "request[chatcmpl-c9dc9a9e-9be1-4e0c-8e8e-5234588ba53a] generator error: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768), Traceback (most recent call last):\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/openai/serving_chat.py\", line 156, in create_chat_completion\n    prompt_token_ids = await self.engine_client.format_and_add_data(current_req_dict)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 279, in format_and_add_data\n    await self.add_requests(request)\n  File \"/root/autodl-tmp/venvs/paddle-fd/lib/python3.12/site-packages/fastdeploy/entrypoints/engine_client.py\", line 333, in add_requests\n    raise EngineError(error_msg, error_code=400)\nfastdeploy.utils.EngineError: Input text is too long, input_ids_len (32767) + min_tokens(1) >= max_model_len(32768)\n",
+              "type": "invalid_request_error",
+              "param": null,
+              "code": null
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

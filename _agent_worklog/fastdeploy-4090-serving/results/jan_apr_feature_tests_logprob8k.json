@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "base": "http://127.0.0.1:8288",
+    "model": "ernie-21b-a3b-wint4-logprob-8k",
+    "ts": "2026-08-14 14:20:05 +0000"
+  },
+  "models": {
+    "ok": true,
+    "status": 200,
+    "latency_s": 0.027848728001117706,
+    "body": {
+      "object": "list",
+      "data": [
+        {
+          "id": "ernie-21b-a3b-wint4-logprob-8k",
+          "object": "model",
+          "created": 1786717205,
+          "owned_by": "FastDeploy",
+          "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+          "parent": null,
+          "max_model_len": 8192,
+          "permission": [
+            {
+              "id": "modelperm-9f4e37b103a047ad968568fd72ba3ad9",
+              "object": "model_permission",
+              "created": 1786717205,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "top_logprobs_enabled": {
+    "ok": false,
+    "status": null,
+    "latency_s": 90.0908235758543,
+    "error": "TimeoutError('timed out')"
+  },
+  "return_token_ids_plus_logprobs": {
+    "ok": false,
+    "status": null,
+    "latency_s": 90.09076485782862,
+    "error": "TimeoutError('timed out')"
+  },
+  "stop_string_with_token_ids": {
+    "ok": false,
+    "status": null,
+    "latency_s": 90.09076289087534,
+    "error": "TimeoutError('timed out')"
+  },
+  "prompt_logprobs_probe": {
+    "ok": false,
+    "status": 500,
+    "latency_s": 0.005383022129535675,
+    "body": {
+      "error": {
+        "message": "prompt_logprobs is not support when FD_USE_GET_SAVE_OUTPUT_V1 is disabled.",
+        "type": "invalid_request_error",
+        "param": "prompt_logprobs",
+        "code": null
+      }
+    }
+  },
+  "prefix_cache_1_logprob8k": {
+    "ok": false,
+    "status": null,
+    "latency_s": 120.07292529940605,
+    "error": "TimeoutError('timed out')"
+  },
+  "prefix_cache_2_logprob8k": {
+    "ok": false,
+    "status": null,
+    "latency_s": 120.04287496954203,
+    "error": "TimeoutError('timed out')"
+  },
+  "metrics_help_sample": {
+    "ok": true,
+    "help_count_sampled": 38,
+    "lines": [
+      "# HELP fastdeploy:time_to_first_token_seconds Time to first token in seconds",
+      "# HELP fastdeploy:time_per_output_token_seconds Time per output token in seconds",
+      "# HELP fastdeploy:request_inference_time_seconds Time spent in inference phase (from inference start to last token)",
+      "# HELP fastdeploy:request_queue_time_seconds Time spent in waiting queue (from preprocess end to inference start)",
+      "# HELP fastdeploy:request_prefill_time_seconds Time spent in prefill phase (from preprocess start to preprocess end)",
+      "# HELP fastdeploy:request_decode_time_seconds Time spent in decode phase (from first token to last token)",
+      "# HELP fastdeploy:request_generation_tokens Number of generation tokens processed.",
+      "# HELP fastdeploy:e2e_request_latency_seconds End-to-end request latency (from request arrival to final response)",
+      "# HELP fastdeploy:request_params_max_tokens Histogram of max_tokens parameter in request parameters",
+      "# HELP fastdeploy:request_prompt_tokens Number of prefill tokens processed",
+      "# HELP fastdeploy:request_token_ratio Ratio of output tokens to input tokens (generation_tokens / prompt_tokens)",
+      "# HELP fastdeploy:generation_tokens_total Total number of generation tokens processed",
+      "# HELP fastdeploy:request_success_total Total number of successfully processed requests",
+      "# HELP fastdeploy:prefix_cache_token_num_total Total number of cached tokens",
+      "# HELP fastdeploy:prefix_gpu_cache_token_num_total Total number of cached tokens on GPU",
+      "# HELP fastdeploy:prefix_cpu_cache_token_num_total Total number of cached tokens on CPU",
+      "# HELP fastdeploy:prefix_ssd_cache_token_num_total Total number of cached tokens on SSD",
+      "# HELP fastdeploy:requests_number_total Total number of requests received",
+      "# HELP fastdeploy:send_cache_failed_num_total Total number of failures of sending cache",
+      "# HELP fastdeploy:prompt_tokens_total Total number of prompt tokens processed",
+      "# HELP fastdeploy:cache_config_info Information of the engine's CacheConfig",
+      "# HELP fastdeploy:num_requests_running Number of requests currently running",
+      "# HELP fastdeploy:num_requests_waiting Number of requests currently waiting",
+      "# HELP fastdeploy:gpu_cache_usage_perc GPU KV-cache usage. 1 means 100 percent usage",
+      "# HELP fastdeploy:batch_size Real batch size during inference",
+      "# HELP fastdeploy:max_batch_size Maximum batch size determined when service started",
+      "# HELP fastdeploy:available_gpu_block_num Number of available gpu blocks in cache, including blocks in LRU list",
+      "# HELP fastdeploy:free_gpu_block_num Number of free blocks in cache",
+      "# HELP fastdeploy:max_gpu_block_num Number of total GPU blocks determined when service started",
+      "# HELP fastdeploy:max_cpu_block_num Number of total CPU blocks determined when service started",
+      "# HELP fastdeploy:available_gpu_resource Available blocks percentage, i.e. available_gpu_block_num / max_gpu_block_num",
+      "# HELP fastdeploy:first_token_latency Latest time to first token in seconds",
+      "# HELP fastdeploy:infer_latency Latest time to generate one token in seconds",
+      "# HELP fastdeploy:available_batch_size Number of requests that can still be inserted during the Decode phase",
+      "# HELP fastdeploy:hit_req_rate Request-level prefix cache hit rate",
+      "# HELP fastdeploy:hit_token_rate Token-level prefix cache hit rate",
+      "# HELP fastdeploy:cpu_hit_token_rate Token-level CPU prefix cache hit rate",
+      "# HELP fastdeploy:gpu_hit_token_rate Token-level GPU prefix cache hit rate"
+    ]
+  },
+  "summary": {
+    "top_logprobs_enabled": {
+      "ok": false,
+      "status": null,
+      "latency_s": 90.0908,
+      "finish_reason": null,
+      "has_message_token_ids": false,
+      "message_keys": [],
+      "choice_keys": [],
+      "has_choice_logprobs": false,
+      "logprobs_type": null,
+      "usage": {},
+      "content_preview": "",
+      "error": "TimeoutError('timed out')"
+    },
+    "return_token_ids_plus_logprobs": {
+      "ok": false,
+      "status": null,
+      "latency_s": 90.0908,
+      "finish_reason": null,
+      "has_message_token_ids": false,
+      "message_keys": [],
+      "choice_keys": [],
+      "has_choice_logprobs": false,
+      "logprobs_type": null,
+      "usage": {},
+      "content_preview": "",
+      "error": "TimeoutError('timed out')"
+    },
+    "stop_string_with_token_ids": {
+      "ok": false,
+      "status": null,
+      "latency_s": 90.0908,
+      "finish_reason": null,
+      "has_message_token_ids": false,
+      "message_keys": [],
+      "choice_keys": [],
+      "has_choice_logprobs": false,
+      "logprobs_type": null,
+      "usage": {},
+      "content_preview": "",
+      "error": "TimeoutError('timed out')"
+    },
+    "prompt_logprobs_probe": {
+      "ok": false,
+      "status": 500,
+      "latency_s": 0.0054,
+      "finish_reason": null,
+      "has_message_token_ids": false,
+      "message_keys": [],
+      "choice_keys": [],
+      "has_choice_logprobs": false,
+      "logprobs_type": null,
+      "usage": {},
+      "content_preview": "",
+      "error": {
+        "message": "prompt_logprobs is not support when FD_USE_GET_SAVE_OUTPUT_V1 is disabled.",
+        "type": "invalid_request_error",
+        "param": "prompt_logprobs",
+        "code": null
+      }
+    },
+    "prefix_cache_1_logprob8k": {
+      "ok": false,
+      "status": null,
+      "latency_s": 120.0729,
+      "finish_reason": null,
+      "has_message_token_ids": false,
+      "message_keys": [],
+      "choice_keys": [],
+      "has_choice_logprobs": false,
+      "logprobs_type": null,
+      "usage": {},
+      "content_preview": "",
+      "error": "TimeoutError('timed out')"
+    },
+    "prefix_cache_2_logprob8k": {
+      "ok": false,
+      "status": null,
+      "latency_s": 120.0429,
+      "finish_reason": null,
+      "has_message_token_ids": false,
+      "message_keys": [],
+      "choice_keys": [],
+      "has_choice_logprobs": false,
+      "logprobs_type": null,
+      "usage": {},
+      "content_preview": "",
+      "error": "TimeoutError('timed out')"
+    }
+  }
+}

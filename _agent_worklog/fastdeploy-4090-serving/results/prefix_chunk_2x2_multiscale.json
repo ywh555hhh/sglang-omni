@@ -1,0 +1,2340 @@
+{
+  "meta": {
+    "ts": "2026-08-14 15:26:32 +0000",
+    "model": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+    "gpu": "RTX 4090",
+    "scales": [
+      {
+        "label": "~2K",
+        "reps": 100
+      },
+      {
+        "label": "~8K",
+        "reps": 400
+      },
+      {
+        "label": "~19K",
+        "reps": 900
+      },
+      {
+        "label": "~25K",
+        "reps": 1200
+      }
+    ],
+    "note": "2x2 ablation: prefix cache on/off x chunked prefill on/off; max_tokens=4; WINT4; max_model_len=32768"
+  },
+  "variants": {
+    "prefix_on_chunk_on": {
+      "config": {
+        "name": "prefix_on_chunk_on",
+        "prefix": true,
+        "chunk": true
+      },
+      "startup": {
+        "ok": true,
+        "startup_s": 102.11,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "prefix_on_chunk_on",
+              "object": "model",
+              "created": 1786721297,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-7fe88dc8795143c28b77eaf945a64e00",
+                  "object": "model_permission",
+                  "created": 1786721297,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/prefix_on_chunk_on.log",
+        "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_prefix_on_chunk_on.sh"
+      },
+      "gpu_after_start": "NVIDIA GeForce RTX 4090, 22528, 24564, 0, 55.54",
+      "requests": [
+        {
+          "scale": "~2K",
+          "reps": 100,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.7197,
+            "body": {
+              "id": "chatcmpl-0f65282c-e6f6-4542-a1f1-4f13a93d7d07",
+              "object": "chat.completion",
+              "created": 1786721297,
+              "model": "prefix_on_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "fefilling large",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 2515,
+                "total_tokens": 2519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 2515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~2K",
+          "reps": 100,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.0859,
+            "body": {
+              "id": "chatcmpl-d0d125cd-0c24-4a71-89e0-d9f495d273f7",
+              "object": "chat.completion",
+              "created": 1786721298,
+              "model": "prefix_on_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "---\n**",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 2515,
+                "total_tokens": 2519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2496,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 2515,
+          "cached_tokens": 2496,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~8K",
+          "reps": 400,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.5981,
+            "body": {
+              "id": "chatcmpl-53bfb8a7-3cdb-4e26-b151-87f3066b5fe8",
+              "object": "chat.completion",
+              "created": 1786721298,
+              "model": "prefix_on_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " I'm",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 10015,
+                "total_tokens": 10019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2496,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 10015,
+          "cached_tokens": 2496,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~8K",
+          "reps": 400,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.1801,
+            "body": {
+              "id": "chatcmpl-d4bd3aba-6cb5-4e9a-9953-9666ca75f202",
+              "object": "chat.completion",
+              "created": 1786721299,
+              "model": "prefix_on_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " Prompt:",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 10015,
+                "total_tokens": 10019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 9984,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 10015,
+          "cached_tokens": 9984,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~19K",
+          "reps": 900,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.1522,
+            "body": {
+              "id": "chatcmpl-522d35bd-2700-46a5-9978-b63feef5007a",
+              "object": "chat.completion",
+              "created": 1786721299,
+              "model": "prefix_on_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "延长前缀",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 22515,
+                "total_tokens": 22519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 9984,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 22515,
+          "cached_tokens": 9984,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~19K",
+          "reps": 900,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.2152,
+            "body": {
+              "id": "chatcmpl-103b9ee4-ddc2-4c3d-ae10-67b407a91e6b",
+              "object": "chat.completion",
+              "created": 1786721300,
+              "model": "prefix_on_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "̂ FastDeploy",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 22515,
+                "total_tokens": 22519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 22464,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 22515,
+          "cached_tokens": 22464,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~25K",
+          "reps": 1200,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.9261,
+            "body": {
+              "id": "chatcmpl-6a0b19c8-f633-4814-9e77-b7af382b7aa5",
+              "object": "chat.completion",
+              "created": 1786721300,
+              "model": "prefix_on_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " and KV",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 30015,
+                "total_tokens": 30019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 22464,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 30015,
+          "cached_tokens": 22464,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~25K",
+          "reps": 1200,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.2708,
+            "body": {
+              "id": "chatcmpl-bc2ff675-1ef1-40e6-9ce2-cafbc4f7e1f5",
+              "object": "chat.completion",
+              "created": 1786721301,
+              "model": "prefix_on_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " Damn,",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 30015,
+                "total_tokens": 30019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 29952,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 30015,
+          "cached_tokens": 29952,
+          "completion_tokens": 4
+        }
+      ],
+      "gpu_after_requests": "NVIDIA GeForce RTX 4090, 22528, 24564, 100, 308.12",
+      "metrics_sample": [
+        "# HELP fastdeploy:request_inference_time_seconds Time spent in inference phase (from inference start to last token)",
+        "# TYPE fastdeploy:request_inference_time_seconds histogram",
+        "fastdeploy:request_inference_time_seconds_sum 3.257002592086792",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.3\"} 4.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.5\"} 4.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.8\"} 7.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_queue_time_seconds Time spent in waiting queue (from preprocess end to inference start)",
+        "# TYPE fastdeploy:request_queue_time_seconds histogram",
+        "fastdeploy:request_queue_time_seconds_sum 0.2261953353881836",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.3\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.8\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_prefill_time_seconds Time spent in prefill phase (from preprocess start to preprocess end)",
+        "# TYPE fastdeploy:request_prefill_time_seconds histogram",
+        "fastdeploy:request_prefill_time_seconds_sum 3.0877232551574707",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.3\"} 4.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.5\"} 5.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.8\"} 7.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_decode_time_seconds Time spent in decode phase (from first token to last token)",
+        "# TYPE fastdeploy:request_decode_time_seconds histogram"
+      ],
+      "log_evidence": "\u001b[32m[2026-08-14 15:26:44,346] [    INFO]\u001b[0m - use FastDeploy DeepGEMM\u001b[0m\n\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]INFO     2026-08-14 15:28:11,959 44277 cuda.py[line:59] Using APPEND ATTN backend.\nINFO     2026-08-14 15:28:15,289 44277 engine.py[line:220] Detected 2211 gpu blocks and 0 cpu blocks in cache (block size: 64).\nINFO     2026-08-14 15:28:15,289 44277 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 32768\n[2026-08-14 15:28:17] [44277] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2515, #cached-token: 0, token usage: 0.02, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:28:18] [44277] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 19, #cached-token: 2496, token usage: 0.02, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:28:18] [44277] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 7519, #cached-token: 2496, token usage: 0.07, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:28:19] [44277] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 31, #cached-token: 9984, token usage: 0.07, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:28:19] [44277] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 9984, token usage: 0.13, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:28:19] [44277] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 4339, #cached-token: 9984, token usage: 0.16, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:28:20] [44277] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 51, #cached-token: 22464, token usage: 0.16, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:28:20] [44277] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 7551, #cached-token: 22464, token usage: 0.21, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:28:21] [44277] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 63, #cached-token: 29952, token usage: 0.21, #running-req: 1, #queue-req: 0, \n"
+    },
+    "prefix_on_chunk_off": {
+      "config": {
+        "name": "prefix_on_chunk_off",
+        "prefix": true,
+        "chunk": false
+      },
+      "startup": {
+        "ok": true,
+        "startup_s": 106.31,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "prefix_on_chunk_off",
+              "object": "model",
+              "created": 1786721411,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-481f7c10af12491bb32e0d916cd670b0",
+                  "object": "model_permission",
+                  "created": 1786721411,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/prefix_on_chunk_off.log",
+        "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_prefix_on_chunk_off.sh"
+      },
+      "gpu_after_start": "NVIDIA GeForce RTX 4090, 22528, 24564, 0, 55.74",
+      "requests": [
+        {
+          "scale": "~2K",
+          "reps": 100,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.2294,
+            "body": {
+              "id": "chatcmpl-8024b06c-fff4-4c6c-8ca9-74ed83a7fddd",
+              "object": "chat.completion",
+              "created": 1786721411,
+              "model": "prefix_on_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "fefilling large",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 2515,
+                "total_tokens": 2519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 2515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~2K",
+          "reps": 100,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.0755,
+            "body": {
+              "id": "chatcmpl-dcd7723f-f651-45da-a55c-74af9f720a59",
+              "object": "chat.completion",
+              "created": 1786721411,
+              "model": "prefix_on_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "---\n**",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 2515,
+                "total_tokens": 2519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2496,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 2515,
+          "cached_tokens": 2496,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~8K",
+          "reps": 400,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.5405,
+            "body": {
+              "id": "chatcmpl-02b080e8-535c-48db-8be8-5f7a8ef9da04",
+              "object": "chat.completion",
+              "created": 1786721411,
+              "model": "prefix_on_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " I'm",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 10015,
+                "total_tokens": 10019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2496,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 10015,
+          "cached_tokens": 2496,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~8K",
+          "reps": 400,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.1102,
+            "body": {
+              "id": "chatcmpl-286c5800-1f3d-49dd-8153-63314ea7686a",
+              "object": "chat.completion",
+              "created": 1786721412,
+              "model": "prefix_on_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " Prompt:",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 10015,
+                "total_tokens": 10019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 9984,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 10015,
+          "cached_tokens": 9984,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~19K",
+          "reps": 900,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.1324,
+            "body": {
+              "id": "chatcmpl-0eed7856-fd05-42e7-b6ea-75a8af114cd9",
+              "object": "chat.completion",
+              "created": 1786721412,
+              "model": "prefix_on_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "延长前缀",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 22515,
+                "total_tokens": 22519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 9984,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 22515,
+          "cached_tokens": 9984,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~19K",
+          "reps": 900,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.2122,
+            "body": {
+              "id": "chatcmpl-79fe6769-3d0a-4cc6-b94a-b6be612550c6",
+              "object": "chat.completion",
+              "created": 1786721413,
+              "model": "prefix_on_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "̂ FastDeploy",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 22515,
+                "total_tokens": 22519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 22464,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 22515,
+          "cached_tokens": 22464,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~25K",
+          "reps": 1200,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.9388,
+            "body": {
+              "id": "chatcmpl-5282fc2a-5871-4f35-8a92-1f5584ba8bcc",
+              "object": "chat.completion",
+              "created": 1786721413,
+              "model": "prefix_on_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " and KV",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 30015,
+                "total_tokens": 30019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 22464,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 30015,
+          "cached_tokens": 22464,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~25K",
+          "reps": 1200,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.2713,
+            "body": {
+              "id": "chatcmpl-243506d6-5a23-4213-a272-2fae87b2247e",
+              "object": "chat.completion",
+              "created": 1786721414,
+              "model": "prefix_on_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " Damn,",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 30015,
+                "total_tokens": 30019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 29952,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 30015,
+          "cached_tokens": 29952,
+          "completion_tokens": 4
+        }
+      ],
+      "gpu_after_requests": "NVIDIA GeForce RTX 4090, 22528, 24564, 0, 325.39",
+      "metrics_sample": [
+        "# HELP fastdeploy:request_inference_time_seconds Time spent in inference phase (from inference start to last token)",
+        "# TYPE fastdeploy:request_inference_time_seconds histogram",
+        "fastdeploy:request_inference_time_seconds_sum 2.6790831089019775",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.3\"} 5.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.5\"} 6.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.8\"} 7.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_queue_time_seconds Time spent in waiting queue (from preprocess end to inference start)",
+        "# TYPE fastdeploy:request_queue_time_seconds histogram",
+        "fastdeploy:request_queue_time_seconds_sum 0.19787144660949707",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.3\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.8\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_prefill_time_seconds Time spent in prefill phase (from preprocess start to preprocess end)",
+        "# TYPE fastdeploy:request_prefill_time_seconds histogram",
+        "fastdeploy:request_prefill_time_seconds_sum 2.5040361881256104",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.3\"} 5.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.5\"} 6.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.8\"} 7.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_decode_time_seconds Time spent in decode phase (from first token to last token)",
+        "# TYPE fastdeploy:request_decode_time_seconds histogram"
+      ],
+      "log_evidence": "\u001b[32m[2026-08-14 15:28:36,091] [    INFO]\u001b[0m - use FastDeploy DeepGEMM\u001b[0m\n\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:20<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:21<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:22<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:23<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:24<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:25<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:26<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:27<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:28<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:29<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:30<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:31<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:32<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:33<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:34<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:35<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:36<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:37<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:38<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:39<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:40<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:41<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:42<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:43<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:44<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:45<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:46<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:47<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:48<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:49<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:50<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:51<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:52<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:53<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:54<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:55<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:56<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:57<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:58<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [00:59<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:00<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:01<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:02<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:03<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:04<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:05<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:06<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:07<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:08<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:09<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:10<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:11<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:12<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:13<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:14<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:15<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:16<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:17<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:18<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]\nLoading Weights:   0%|          | 0/100 [01:19<?, ?it/s]INFO     2026-08-14 15:30:04,988 44933 cuda.py[line:59] Using APPEND ATTN backend.\nINFO     2026-08-14 15:30:09,024 44933 engine.py[line:220] Detected 2211 gpu blocks and 0 cpu blocks in cache (block size: 64).\nINFO     2026-08-14 15:30:09,024 44933 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 32768\n[2026-08-14 15:30:11] [44933] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2515, #cached-token: 0, token usage: 0.02, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:30:11] [44933] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 19, #cached-token: 2496, token usage: 0.02, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:30:11] [44933] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 7519, #cached-token: 2496, token usage: 0.07, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:30:12] [44933] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 31, #cached-token: 9984, token usage: 0.07, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:30:12] [44933] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 9984, token usage: 0.13, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:30:12] [44933] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 4339, #cached-token: 9984, token usage: 0.16, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:30:13] [44933] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 51, #cached-token: 22464, token usage: 0.16, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:30:14] [44933] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 7551, #cached-token: 22464, token usage: 0.21, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:30:14] [44933] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 63, #cached-token: 29952, token usage: 0.21, #running-req: 1, #queue-req: 0, \n"
+    },
+    "prefix_off_chunk_on": {
+      "config": {
+        "name": "prefix_off_chunk_on",
+        "prefix": false,
+        "chunk": true
+      },
+      "startup": {
+        "ok": true,
+        "startup_s": 104.18,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "prefix_off_chunk_on",
+              "object": "model",
+              "created": 1786721522,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-f66df73d86a04880b4e0f74c64182f68",
+                  "object": "model_permission",
+                  "created": 1786721522,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/prefix_off_chunk_on.log",
+        "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_prefix_off_chunk_on.sh"
+      },
+      "gpu_after_start": "NVIDIA GeForce RTX 4090, 22528, 24564, 0, 55.72",
+      "requests": [
+        {
+          "scale": "~2K",
+          "reps": 100,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.2422,
+            "body": {
+              "id": "chatcmpl-42d4f830-0c73-48ba-9aa8-3785081d1f24",
+              "object": "chat.completion",
+              "created": 1786721522,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "fefilling large",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 2515,
+                "total_tokens": 2519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 2515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~2K",
+          "reps": 100,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.1936,
+            "body": {
+              "id": "chatcmpl-9e03abfc-8acf-4c94-b1db-98287ba42f82",
+              "object": "chat.completion",
+              "created": 1786721522,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " шаг Fast",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 2515,
+                "total_tokens": 2519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 2515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~8K",
+          "reps": 400,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.0373,
+            "body": {
+              "id": "chatcmpl-fbc5321a-4232-4e89-b543-a9498e008059",
+              "object": "chat.completion",
+              "created": 1786721522,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " FastDeploy",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 10015,
+                "total_tokens": 10019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 10015,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~8K",
+          "reps": 400,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.6838,
+            "body": {
+              "id": "chatcmpl-2d6397ce-1692-4001-a7cb-e7fdf2e09dc0",
+              "object": "chat.completion",
+              "created": 1786721523,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "场面描述了",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 10015,
+                "total_tokens": 10019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 10015,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~19K",
+          "reps": 900,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.7127,
+            "body": {
+              "id": "chatcmpl-c0d0ee1f-406e-4771-8fc6-1a68529cee5a",
+              "object": "chat.completion",
+              "created": 1786721524,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " named_entity",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 22515,
+                "total_tokens": 22519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 22515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~19K",
+          "reps": 900,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.7096,
+            "body": {
+              "id": "chatcmpl-33c62d48-5641-4d5e-a274-90a065d6ccbf",
+              "object": "chat.completion",
+              "created": 1786721526,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "快速部署（",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 22515,
+                "total_tokens": 22519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 22515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~25K",
+          "reps": 1200,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.4819,
+            "body": {
+              "id": "chatcmpl-b26585b0-511f-44d2-972f-9925937361b6",
+              "object": "chat.completion",
+              "created": 1786721528,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " FridayDeploy is",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 30015,
+                "total_tokens": 30019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 30015,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~25K",
+          "reps": 1200,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.4732,
+            "body": {
+              "id": "chatcmpl-1f82fb49-9424-4039-9cf9-a720b9b3dbb5",
+              "object": "chat.completion",
+              "created": 1786721530,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " Two main reasons",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 30015,
+                "total_tokens": 30019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 30015,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        }
+      ],
+      "gpu_after_requests": "NVIDIA GeForce RTX 4090, 22528, 24564, 100, 443.58",
+      "metrics_sample": [
+        "# HELP fastdeploy:request_inference_time_seconds Time spent in inference phase (from inference start to last token)",
+        "# TYPE fastdeploy:request_inference_time_seconds histogram",
+        "fastdeploy:request_inference_time_seconds_sum 6.622173309326172",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.3\"} 2.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.5\"} 2.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.8\"} 3.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1.0\"} 4.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_queue_time_seconds Time spent in waiting queue (from preprocess end to inference start)",
+        "# TYPE fastdeploy:request_queue_time_seconds histogram",
+        "fastdeploy:request_queue_time_seconds_sum 3.2363739013671875",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.3\"} 4.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.5\"} 5.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.8\"} 6.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1.0\"} 6.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_prefill_time_seconds Time spent in prefill phase (from preprocess start to preprocess end)",
+        "# TYPE fastdeploy:request_prefill_time_seconds histogram",
+        "fastdeploy:request_prefill_time_seconds_sum 6.454244136810303",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.3\"} 2.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.5\"} 2.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.8\"} 3.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1.0\"} 4.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_decode_time_seconds Time spent in decode phase (from first token to last token)",
+        "# TYPE fastdeploy:request_decode_time_seconds histogram"
+      ],
+      "log_evidence": "\u001b[32m[2026-08-14 15:30:28,460] [    INFO]\u001b[0m - use FastDeploy DeepGEMM\u001b[0m\nINFO     2026-08-14 15:31:59,740 45622 engine.py[line:220] Detected 2211 gpu blocks and 0 cpu blocks in cache (block size: 64).\nINFO     2026-08-14 15:31:59,740 45622 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 32768\n[2026-08-14 15:32:02] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2515, #cached-token: 0, token usage: 0.02, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:02] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2515, #cached-token: 0, token usage: 0.02, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:02] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:02] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 1823, #cached-token: 0, token usage: 0.07, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:03] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:03] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 1823, #cached-token: 0, token usage: 0.07, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:04] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:04] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:05] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 6131, #cached-token: 0, token usage: 0.16, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:06] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:06] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:06] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 6131, #cached-token: 0, token usage: 0.16, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:08] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:08] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:08] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:09] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 5439, #cached-token: 0, token usage: 0.21, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:10] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:10] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:11] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:32:11] [45622] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 5439, #cached-token: 0, token usage: 0.21, #running-req: 1, #queue-req: 0, \n"
+    },
+    "prefix_off_chunk_off": {
+      "config": {
+        "name": "prefix_off_chunk_off",
+        "prefix": false,
+        "chunk": false
+      },
+      "startup": {
+        "ok": true,
+        "startup_s": 102.32,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "prefix_off_chunk_off",
+              "object": "model",
+              "created": 1786721638,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-70ab030793b546cfaaf44061984ec8fc",
+                  "object": "model_permission",
+                  "created": 1786721638,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/prefix_off_chunk_off.log",
+        "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_prefix_off_chunk_off.sh"
+      },
+      "gpu_after_start": "NVIDIA GeForce RTX 4090, 22528, 24564, 0, 56.08",
+      "requests": [
+        {
+          "scale": "~2K",
+          "reps": 100,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.2584,
+            "body": {
+              "id": "chatcmpl-71935325-2c34-47a7-b3ed-8144d0e19d3c",
+              "object": "chat.completion",
+              "created": 1786721638,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "fefilling large",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 2515,
+                "total_tokens": 2519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 2515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~2K",
+          "reps": 100,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.1932,
+            "body": {
+              "id": "chatcmpl-31892a05-402c-4c46-8902-a30c55a1b114",
+              "object": "chat.completion",
+              "created": 1786721638,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " шаг Fast",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 2515,
+                "total_tokens": 2519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 2515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~8K",
+          "reps": 400,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.6881,
+            "body": {
+              "id": "chatcmpl-556ea6e6-4db0-416c-b2f6-5c309d702ac3",
+              "object": "chat.completion",
+              "created": 1786721639,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " FastDeploy",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 10015,
+                "total_tokens": 10019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 10015,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~8K",
+          "reps": 400,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.7256,
+            "body": {
+              "id": "chatcmpl-757e8c71-50b7-4656-a291-fc4d3f484da7",
+              "object": "chat.completion",
+              "created": 1786721639,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "场面描述了",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 10015,
+                "total_tokens": 10019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 10015,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~19K",
+          "reps": 900,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.7339,
+            "body": {
+              "id": "chatcmpl-5181a915-8deb-4f96-b9bb-573f749cc4c4",
+              "object": "chat.completion",
+              "created": 1786721640,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " named_entity",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 22515,
+                "total_tokens": 22519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 22515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~19K",
+          "reps": 900,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.7162,
+            "body": {
+              "id": "chatcmpl-f4c61115-55c1-43a5-a562-e0248190ea0e",
+              "object": "chat.completion",
+              "created": 1786721642,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "快速部署（",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 22515,
+                "total_tokens": 22519,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 22515,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~25K",
+          "reps": 1200,
+          "pass": "first",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.4788,
+            "body": {
+              "id": "chatcmpl-f19fc926-a9de-46e0-a144-edcf941b7eac",
+              "object": "chat.completion",
+              "created": 1786721643,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " FridayDeploy is",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 30015,
+                "total_tokens": 30019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 30015,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        },
+        {
+          "scale": "~25K",
+          "reps": 1200,
+          "pass": "second",
+          "response": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 2.4805,
+            "body": {
+              "id": "chatcmpl-d853b100-19a8-4f67-a9a6-e548061a92de",
+              "object": "chat.completion",
+              "created": 1786721646,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": " Two main reasons",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 30015,
+                "total_tokens": 30019,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "prompt_tokens": 30015,
+          "cached_tokens": 0,
+          "completion_tokens": 4
+        }
+      ],
+      "gpu_after_requests": "NVIDIA GeForce RTX 4090, 22528, 24564, 100, 445.20",
+      "metrics_sample": [
+        "# HELP fastdeploy:request_inference_time_seconds Time spent in inference phase (from inference start to last token)",
+        "# TYPE fastdeploy:request_inference_time_seconds histogram",
+        "fastdeploy:request_inference_time_seconds_sum 6.29240083694458",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.3\"} 2.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.5\"} 2.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"0.8\"} 4.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1.0\"} 4.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_inference_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_queue_time_seconds Time spent in waiting queue (from preprocess end to inference start)",
+        "# TYPE fastdeploy:request_queue_time_seconds histogram",
+        "fastdeploy:request_queue_time_seconds_sum 3.314099073410034",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.3\"} 4.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.5\"} 4.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"0.8\"} 6.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1.0\"} 6.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_queue_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_prefill_time_seconds Time spent in prefill phase (from preprocess start to preprocess end)",
+        "# TYPE fastdeploy:request_prefill_time_seconds histogram",
+        "fastdeploy:request_prefill_time_seconds_sum 6.121106147766113",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.3\"} 2.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.5\"} 2.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"0.8\"} 4.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1.0\"} 4.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1.5\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"2.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"2.5\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"5.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"10.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"15.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"20.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"30.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"40.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"50.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"60.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"120.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"240.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"480.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"960.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"1920.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"7680.0\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_bucket{le=\"+Inf\"} 8.0",
+        "fastdeploy:request_prefill_time_seconds_count 8.0",
+        "# HELP fastdeploy:request_decode_time_seconds Time spent in decode phase (from first token to last token)",
+        "# TYPE fastdeploy:request_decode_time_seconds histogram"
+      ],
+      "log_evidence": "\u001b[32m[2026-08-14 15:32:24,914] [    INFO]\u001b[0m - use FastDeploy DeepGEMM\u001b[0m\nINFO     2026-08-14 15:33:55,670 46180 engine.py[line:220] Detected 2211 gpu blocks and 0 cpu blocks in cache (block size: 64).\nINFO     2026-08-14 15:33:55,670 46180 engine.py[line:223] FastDeploy will be serving 4 running requests if each sequence reaches its maximum length: 32768\n[2026-08-14 15:33:58] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2515, #cached-token: 0, token usage: 0.02, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:33:58] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 2515, #cached-token: 0, token usage: 0.02, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:33:59] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:33:59] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 1823, #cached-token: 0, token usage: 0.07, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:33:59] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:33:59] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 1823, #cached-token: 0, token usage: 0.07, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:00] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:00] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:01] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 6131, #cached-token: 0, token usage: 0.16, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:02] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:02] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:02] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 6131, #cached-token: 0, token usage: 0.16, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:04] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:04] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:04] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:05] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 5439, #cached-token: 0, token usage: 0.21, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:06] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.06, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:06] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.12, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:06] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 8192, #cached-token: 0, token usage: 0.17, #running-req: 1, #queue-req: 0, \n[2026-08-14 15:34:07] [46180] [INFO] Prefill batch, dp_rank: 0, #new-seq: 1, #new-token: 5439, #cached-token: 0, token usage: 0.21, #running-req: 1, #queue-req: 0, \n"
+    }
+  }
+}

@@ -1,0 +1,851 @@
+{
+  "meta": {
+    "ts": "2026-08-14 15:35:01 +0000",
+    "trials": 3,
+    "design": "prefix cache off; compare chunked prefill on/off under concurrent long+short requests"
+  },
+  "variants": {
+    "chunk_on": {
+      "startup": {
+        "ok": true,
+        "startup_s": 104.16,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "prefix_off_chunk_on",
+              "object": "model",
+              "created": 1786721808,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-b4570a6a25fe4dfdbd2f87a8183d275e",
+                  "object": "model_permission",
+                  "created": 1786721808,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/mixed_chunk_on.log",
+        "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_prefix_off_chunk_on.sh"
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "long": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.8975,
+            "body": {
+              "id": "chatcmpl-a716b6b8-c04b-4a73-a099-6ad21c4bfb8c",
+              "object": "chat.completion",
+              "created": 1786721808,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "分数加载（",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 24014,
+                "total_tokens": 24018,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "short": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.848,
+            "body": {
+              "id": "chatcmpl-0cc7a654-f5b2-4b02-858a-29f5967ddc55",
+              "object": "chat.completion",
+              "created": 1786721808,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "OK. How",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 23,
+                "total_tokens": 27,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "long_usage": {
+            "prompt_tokens": 24014,
+            "total_tokens": 24018,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          },
+          "short_usage": {
+            "prompt_tokens": 23,
+            "total_tokens": 27,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "long": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.8623,
+            "body": {
+              "id": "chatcmpl-fc911ae5-080b-4d86-b1dc-7feac6582366",
+              "object": "chat.completion",
+              "created": 1786721810,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "嘴巴长在",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 24014,
+                "total_tokens": 24018,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "short": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.8138,
+            "body": {
+              "id": "chatcmpl-489ce930-75c8-4156-9900-7a88a46322d3",
+              "object": "chat.completion",
+              "created": 1786721810,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "OK, I",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 23,
+                "total_tokens": 27,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "long_usage": {
+            "prompt_tokens": 24014,
+            "total_tokens": 24018,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          },
+          "short_usage": {
+            "prompt_tokens": 23,
+            "total_tokens": 27,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "long": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.856,
+            "body": {
+              "id": "chatcmpl-e33f42f1-a283-4ce2-b10e-dbae54cd6391",
+              "object": "chat.completion",
+              "created": 1786721812,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "没错，Fast",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 24014,
+                "total_tokens": 24018,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "short": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.7981,
+            "body": {
+              "id": "chatcmpl-99d6be8b-99ca-4f77-8956-a4498886c90c",
+              "object": "chat.completion",
+              "created": 1786721812,
+              "model": "prefix_off_chunk_on",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "OK",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "stop",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 23,
+                "total_tokens": 25,
+                "completion_tokens": 2,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "long_usage": {
+            "prompt_tokens": 24014,
+            "total_tokens": 24018,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          },
+          "short_usage": {
+            "prompt_tokens": 23,
+            "total_tokens": 25,
+            "completion_tokens": 2,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        }
+      ]
+    },
+    "chunk_off": {
+      "startup": {
+        "ok": true,
+        "startup_s": 106.06,
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "prefix_off_chunk_off",
+              "object": "model",
+              "created": 1786721922,
+              "owned_by": "FastDeploy",
+              "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+              "parent": null,
+              "max_model_len": 32768,
+              "permission": [
+                {
+                  "id": "modelperm-a3a78b54bd21401c924774a6e72583b2",
+                  "object": "model_permission",
+                  "created": 1786721922,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "log": "/root/autodl-tmp/fd_prefix_chunk_ab/logs/mixed_chunk_off.log",
+        "script": "/root/autodl-tmp/fd_prefix_chunk_ab/scripts/run_prefix_off_chunk_off.sh"
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "long": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.8998,
+            "body": {
+              "id": "chatcmpl-d32c9ccc-2e59-4521-b265-2235c4b2dbe6",
+              "object": "chat.completion",
+              "created": 1786721923,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "分数加载（",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 24014,
+                "total_tokens": 24018,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "short": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.8506,
+            "body": {
+              "id": "chatcmpl-5a2b2578-c51b-43ba-b593-eca4f09d85cf",
+              "object": "chat.completion",
+              "created": 1786721923,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "OK. How",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 23,
+                "total_tokens": 27,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "long_usage": {
+            "prompt_tokens": 24014,
+            "total_tokens": 24018,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          },
+          "short_usage": {
+            "prompt_tokens": 23,
+            "total_tokens": 27,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "long": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.862,
+            "body": {
+              "id": "chatcmpl-ffea811f-d032-4110-af41-0225d0e47261",
+              "object": "chat.completion",
+              "created": 1786721924,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "嘴巴长在",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 24014,
+                "total_tokens": 24018,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "short": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.8134,
+            "body": {
+              "id": "chatcmpl-19963df5-2efd-4dbc-aa3e-9ba5862e8606",
+              "object": "chat.completion",
+              "created": 1786721924,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "OK, I",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 23,
+                "total_tokens": 27,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "long_usage": {
+            "prompt_tokens": 24014,
+            "total_tokens": 24018,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          },
+          "short_usage": {
+            "prompt_tokens": 23,
+            "total_tokens": 27,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "long": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.8531,
+            "body": {
+              "id": "chatcmpl-b6e118ce-1727-42ad-897b-45bd3ec697bd",
+              "object": "chat.completion",
+              "created": 1786721926,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "没错，Fast",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "length",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 24014,
+                "total_tokens": 24018,
+                "completion_tokens": 4,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "short": {
+            "ok": true,
+            "status": 200,
+            "latency_s": 1.794,
+            "body": {
+              "id": "chatcmpl-9b508b6e-edb0-4a92-b12c-828807d5e860",
+              "object": "chat.completion",
+              "created": 1786721926,
+              "model": "prefix_off_chunk_off",
+              "choices": [
+                {
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "OK",
+                    "multimodal_content": null,
+                    "reasoning_content": null,
+                    "audio_content": null,
+                    "tool_calls": null,
+                    "prompt_token_ids": null,
+                    "completion_token_ids": null,
+                    "prompt_tokens": null,
+                    "completion_tokens": null
+                  },
+                  "logprobs": null,
+                  "draft_logprobs": null,
+                  "prompt_logprobs": null,
+                  "sampling_mask": null,
+                  "finish_reason": "stop",
+                  "speculate_metrics": null
+                }
+              ],
+              "usage": {
+                "prompt_tokens": 23,
+                "total_tokens": 25,
+                "completion_tokens": 2,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "video_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "image_tokens": 0
+                }
+              }
+            }
+          },
+          "long_usage": {
+            "prompt_tokens": 24014,
+            "total_tokens": 24018,
+            "completion_tokens": 4,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          },
+          "short_usage": {
+            "prompt_tokens": 23,
+            "total_tokens": 25,
+            "completion_tokens": 2,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "image_tokens": 0,
+              "video_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

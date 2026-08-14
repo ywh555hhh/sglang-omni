@@ -1,0 +1,350 @@
+{
+  "started_utc": "2026-08-14T12:42:56.127126+00:00",
+  "base": "http://127.0.0.1:8288/v1",
+  "model": "ernie-21b-a3b-wint4",
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "ernie-21b-a3b-wint4",
+        "object": "model",
+        "created": 1786711376,
+        "owned_by": "FastDeploy",
+        "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+        "parent": null,
+        "max_model_len": 32768,
+        "permission": [
+          {
+            "id": "modelperm-e3c66f164b11449cba9886fb63c87f04",
+            "object": "model_permission",
+            "created": 1786711376,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "gpu_initial": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 20.24",
+  "cases": [
+    {
+      "name": "single_moe_reasoning",
+      "ok": true,
+      "wall_s": 1.038321539759636,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 20.24",
+      "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 90, 200.35",
+      "result": {
+        "ok": true,
+        "status": 200,
+        "latency_s": 1.038201443850994,
+        "usage": {
+          "prompt_tokens": 50,
+          "total_tokens": 178,
+          "completion_tokens": 128,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "chars": 225,
+        "content_preview": "ERNIE-4.5-21B-A3B 是一款大语言模型，其在 FastDeploy 上的部署涉及 MoE（混合专家）路由、KV（键值）缓存、prefill/decode 调度三个关键技术环节，以下从这三个角度分析其部署风险：\n\n### MoE 路由角度\n- **专家负载不均衡风险**：MoE 模型通过将输入数据分配给不同的专家（Expert）来处理，但在实际部署中，由于输入数据的多样性，可能导致某些专家负载过重，而其他专家则处于空闲状态。对于 ER",
+        "error": null
+      }
+    },
+    {
+      "name": "stream_ttft",
+      "ok": true,
+      "wall_s": 0.6589273735880852,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 90, 200.35",
+      "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 92, 232.60",
+      "result": {
+        "status": 200,
+        "ttft_s": 0.041457898914813995,
+        "total_s": 0.6587218195199966,
+        "chunks": 98,
+        "bytes": 39164
+      }
+    },
+    {
+      "name": "prefix_cache_first",
+      "ok": true,
+      "wall_s": 0.9016066417098045,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 92, 232.60",
+      "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 93, 249.79",
+      "result": {
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.9012655913829803,
+        "usage": {
+          "prompt_tokens": 4218,
+          "total_tokens": 4298,
+          "completion_tokens": 80,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "chars": 158,
+        "content_preview": "### 工程复盘：推理系统性能关键词深度分析\n\n#### 一、核心性能关键词定义与边界区分\n1. **Prefill（预填充）**  \n   - **定义**：模型首次接收输入时，将全部输入序列（prompt + context）一次性加载到内存的过程。  \n   - **关键特性**：  \n     - 内存占用",
+        "error": null
+      }
+    },
+    {
+      "name": "prefix_cache_second",
+      "ok": true,
+      "wall_s": 0.7032174542546272,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 93, 249.79",
+      "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 93, 238.79",
+      "result": {
+        "ok": true,
+        "status": 200,
+        "latency_s": 0.7029212415218353,
+        "usage": {
+          "prompt_tokens": 4219,
+          "total_tokens": 4299,
+          "completion_tokens": 80,
+          "prompt_tokens_details": {
+            "cached_tokens": 4160,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "chars": 144,
+        "content_preview": "### 工程复盘：推理系统性能关键指标深度解析\n\n#### 一、核心指标定义与场景区分\n1. **Prefill 阶段**  \n   - **定义**：模型首次加载输入序列的预处理阶段，负责将用户请求拆解为token序列并构建初始计算上下文。  \n   - **典型场景**：处理长文本时",
+        "error": null
+      }
+    },
+    {
+      "name": "concurrency_1",
+      "ok": true,
+      "wall_s": 0.32703403383493423,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 93, 238.79",
+      "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 30, 212.76",
+      "result": {
+        "workers": 1,
+        "wall_s": 0.32696037739515305,
+        "ok_count": 1,
+        "latencies_s": [
+          0.3248816058039665
+        ],
+        "outputs": [
+          {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.3248816058039665,
+            "usage": {
+              "prompt_tokens": 28,
+              "total_tokens": 55,
+              "completion_tokens": 27,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0
+              }
+            },
+            "chars": 47,
+            "content_preview": "KV block 优化了长上下文数据的存储与访问效率，提升了并发探针处理长上下文时的服务能力。",
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "concurrency_2",
+      "ok": true,
+      "wall_s": 0.33075719326734543,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 30, 212.76",
+      "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 30, 215.16",
+      "result": {
+        "workers": 2,
+        "wall_s": 0.33071964979171753,
+        "ok_count": 2,
+        "latencies_s": [
+          0.25592077523469925,
+          0.3269438147544861
+        ],
+        "outputs": [
+          {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.25592077523469925,
+            "usage": {
+              "prompt_tokens": 28,
+              "total_tokens": 52,
+              "completion_tokens": 24,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0
+              }
+            },
+            "chars": 43,
+            "content_preview": "KV block 优化了长上下文数据的存储与访问效率，从而显著提升了长上下文服务能力。",
+            "error": null
+          },
+          {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.3269438147544861,
+            "usage": {
+              "prompt_tokens": 28,
+              "total_tokens": 62,
+              "completion_tokens": 34,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0
+              }
+            },
+            "chars": 61,
+            "content_preview": "KV block 通过将长上下文分块存储，在保证数据一致性和访问效率的同时，提升了长上下文服务的并发处理能力与存储扩展性。",
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "concurrency_4",
+      "ok": true,
+      "wall_s": 0.5733521953225136,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 30, 215.16",
+      "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 95, 204.44",
+      "result": {
+        "workers": 4,
+        "wall_s": 0.5733137875795364,
+        "ok_count": 4,
+        "latencies_s": [
+          0.40043435990810394,
+          0.4622591882944107,
+          0.5677218213677406,
+          0.49395687133073807
+        ],
+        "outputs": [
+          {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.40043435990810394,
+            "usage": {
+              "prompt_tokens": 28,
+              "total_tokens": 57,
+              "completion_tokens": 29,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0
+              }
+            },
+            "chars": 49,
+            "content_preview": "KV block 优化了长上下文数据的存储与访问，通过高效管理键值对块，提升了长上下文服务的能力。",
+            "error": null
+          },
+          {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.4622591882944107,
+            "usage": {
+              "prompt_tokens": 28,
+              "total_tokens": 62,
+              "completion_tokens": 34,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0
+              }
+            },
+            "chars": 60,
+            "content_preview": "KV block 通过将长上下文拆分为多个块存储，在保证数据一致性的同时，提升了长上下文服务时的并发处理能力与存储效率。",
+            "error": null
+          },
+          {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.5677218213677406,
+            "usage": {
+              "prompt_tokens": 28,
+              "total_tokens": 80,
+              "completion_tokens": 52,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0
+              }
+            },
+            "chars": 85,
+            "content_preview": "KV block 通过将长上下文拆分为多个块存储，在保证数据一致性的同时，可能因块间关联处理增加延迟，但能提升对长上下文并行处理与访问的效率，从而增强长上下文服务能力 。",
+            "error": null
+          },
+          {
+            "ok": true,
+            "status": 200,
+            "latency_s": 0.49395687133073807,
+            "usage": {
+              "prompt_tokens": 28,
+              "total_tokens": 65,
+              "completion_tokens": 37,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0
+              }
+            },
+            "chars": 65,
+            "content_preview": "KV block 通过高效管理键值对存储，减少了长上下文场景下数据访问的延迟与开销，显著提升了长上下文服务的响应速度与处理效率 。",
+            "error": null
+          }
+        ]
+      }
+    }
+  ],
+  "gpu_final": "NVIDIA GeForce RTX 4090, 22450, 24564, 95, 204.44",
+  "finished_utc": "2026-08-14T12:43:01.081244+00:00"
+}

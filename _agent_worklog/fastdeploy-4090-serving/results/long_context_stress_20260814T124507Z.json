@@ -1,0 +1,266 @@
+{
+  "started_utc": "2026-08-14T12:45:07.888354+00:00",
+  "model": "ernie-21b-a3b-wint4",
+  "model_info": {
+    "object": "list",
+    "data": [
+      {
+        "id": "ernie-21b-a3b-wint4",
+        "object": "model",
+        "created": 1786711502,
+        "owned_by": "FastDeploy",
+        "root": "/root/autodl-tmp/models/fastdeploy/baidu/ERNIE-4.5-21B-A3B-Paddle",
+        "parent": null,
+        "max_model_len": 32768,
+        "permission": [
+          {
+            "id": "modelperm-187c799357dd43d7af42e7d06dc650c3",
+            "object": "model_permission",
+            "created": 1786711502,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "gpu_final": "NVIDIA GeForce RTX 4090, 22450, 24564, 82, 172.13",
+  "cases": [
+    {
+      "name": "prefill_curve_约8K",
+      "ok": true,
+      "wall_s": 0.7362074330449104,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 19.48",
+      "result": {
+        "reps": 240,
+        "label": "约8K",
+        "status": 200,
+        "ok": true,
+        "latency_s": 0.7026543170213699,
+        "usage": {
+          "prompt_tokens": 7708,
+          "total_tokens": 7724,
+          "completion_tokens": 16,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 85.10",
+        "chars": 30,
+        "preview": "在上下文规模约8K的情况下，prefill压力主要来源于需要"
+      }
+    },
+    {
+      "name": "prefill_curve_约16K",
+      "ok": true,
+      "wall_s": 0.818961426615715,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 0, 85.10",
+      "result": {
+        "reps": 480,
+        "label": "约16K",
+        "status": 200,
+        "ok": true,
+        "latency_s": 0.791110634803772,
+        "usage": {
+          "prompt_tokens": 15389,
+          "total_tokens": 15405,
+          "completion_tokens": 16,
+          "prompt_tokens_details": {
+            "cached_tokens": 7680,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 343.82",
+        "chars": 30,
+        "preview": "在当前上下文规模约16K的情况下，prefill阶段主要压力"
+      }
+    },
+    {
+      "name": "prefill_curve_约25K",
+      "ok": true,
+      "wall_s": 0.9068324640393257,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 343.82",
+      "result": {
+        "reps": 720,
+        "label": "约25K",
+        "status": 200,
+        "ok": true,
+        "latency_s": 0.8767335265874863,
+        "usage": {
+          "prompt_tokens": 23069,
+          "total_tokens": 23085,
+          "completion_tokens": 16,
+          "prompt_tokens_details": {
+            "cached_tokens": 15360,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 341.82",
+        "chars": 32,
+        "preview": "在当前上下文规模约25K的情况下，prefill的压力主要来源于"
+      }
+    },
+    {
+      "name": "prefill_curve_约30K",
+      "ok": true,
+      "wall_s": 0.733319841325283,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 341.82",
+      "result": {
+        "reps": 860,
+        "label": "约30K",
+        "status": 200,
+        "ok": true,
+        "latency_s": 0.7031999826431274,
+        "usage": {
+          "prompt_tokens": 27549,
+          "total_tokens": 27565,
+          "completion_tokens": 16,
+          "prompt_tokens_details": {
+            "cached_tokens": 23040,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 344.85",
+        "chars": 28,
+        "preview": "在上下文规模约30K的情况下，prefill阶段压力主要"
+      }
+    },
+    {
+      "name": "long_prefix_first_25k",
+      "ok": true,
+      "wall_s": 0.36829663068056107,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 344.85",
+      "result": {
+        "status": 200,
+        "ok": true,
+        "latency_s": 0.34856361895799637,
+        "usage": {
+          "prompt_tokens": 23054,
+          "total_tokens": 23078,
+          "completion_tokens": 24,
+          "prompt_tokens_details": {
+            "cached_tokens": 23040,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 253.32",
+        "chars": 47,
+        "preview": "在推理系统中，以下四个关键词对于理解其工作流程和关键组件至关重要：\n\n1. **Prefill"
+      }
+    },
+    {
+      "name": "long_prefix_second_25k",
+      "ok": true,
+      "wall_s": 0.3759402856230736,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 253.32",
+      "result": {
+        "status": 200,
+        "ok": true,
+        "latency_s": 0.35047244280576706,
+        "usage": {
+          "prompt_tokens": 23058,
+          "total_tokens": 23082,
+          "completion_tokens": 24,
+          "prompt_tokens_details": {
+            "cached_tokens": 23040,
+            "image_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          }
+        },
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 100, 232.39",
+        "chars": 50,
+        "preview": "当然，以下是四个关键词以另一种顺序输出的结果：\n\n1. MoE routing\n2. decode\n"
+      }
+    },
+    {
+      "name": "stream_ttft_25k",
+      "ok": true,
+      "wall_s": 0.3143544867634773,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 82, 232.39",
+      "result": {
+        "status": 200,
+        "ok": true,
+        "ttft_s": 0.16160540282726288,
+        "total_s": 0.28149691969156265,
+        "chunks": 18,
+        "gpu_after": "NVIDIA GeForce RTX 4090, 22450, 24564, 82, 232.39"
+      }
+    },
+    {
+      "name": "admission_5x_near_max",
+      "ok": true,
+      "wall_s": 0.6020925343036652,
+      "gpu_before": "NVIDIA GeForce RTX 4090, 22450, 24564, 82, 232.39",
+      "result": {
+        "workers": 5,
+        "wall_s": 0.6016324535012245,
+        "ok_count": 5,
+        "latencies_s": [
+          0.42269856482744217,
+          0.4210285246372223,
+          0.5266473069787025,
+          0.4578036293387413,
+          0.5571795180439949
+        ],
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "prompt_tokens": [
+          26904,
+          26904,
+          26904,
+          26904,
+          26904
+        ],
+        "cached_tokens": [
+          26880,
+          26880,
+          26880,
+          26880,
+          26880
+        ]
+      }
+    }
+  ]
+}
