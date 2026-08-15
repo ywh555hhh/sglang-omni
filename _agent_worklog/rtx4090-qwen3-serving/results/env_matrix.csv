@@ -1,0 +1,4 @@
+engine,version,install_source,status,python,notes
+fastdeploy,fastdeploy-gpu==2.5.0;paddlepaddle-gpu==3.3.1,/root/autodl-tmp/venvs/paddle-fd,ok,Python 3.12.3,completed 25 benchmark runs
+vllm,vllm==0.10.2;torch==2.8.0+cu128;transformers==4.55.4;tokenizers==0.21.4;numpy==2.2.6;setuptools==79.0.1,/root/autodl-tmp/venvs/vllm-qwen3-cu12,ok,Python 3.12.3,completed 25 benchmark runs after CUDA12 compatibility pins
+sglang,sglang-all==0.4.10.post2 partial;torch==2.7.1;triton==3.3.1,/root/autodl-tmp/venvs/sglang-qwen3-cu12,install_failed,Python 3.12.3,30min install timeout before sglang package completed so no benchmark rows
