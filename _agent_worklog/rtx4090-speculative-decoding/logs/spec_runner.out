@@ -1,0 +1,381 @@
+[2026-08-15T03:59:53+00:00] spec decode runner start
+[2026-08-15T03:59:53+00:00] model already complete at /root/autodl-tmp/models/fastdeploy/Qwen/Qwen3-4B
+Python 3.12.3
+numpy==2.2.6
+setuptools==79.0.1
+tokenizers==0.21.4
+torch==2.8.0
+transformers==4.55.4
+vllm==0.10.2
+Sat Aug 15 03:59:53 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4090        Off |   00000000:9B:00.0 Off |                  Off |
+| 32%   29C    P8             19W /  450W |       2MiB /  24564MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[2026-08-15T03:59:54+00:00] service hygiene before variant switch
+[2026-08-15T03:59:59+00:00] starting server variant=base served_model=spec-base spec_config=none
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+[2026-08-15T04:00:41+00:00] confirmed /v1/models for spec-base
+[2026-08-15T04:00:41+00:00] benchmark variant=base workload=code concurrency=1 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "code", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 91.698031, "req_s": 0.358195, "ttft_p95_s": 0.039376, "tpot_p95_s": 0.010884, "itl_p95_s": 0.011025, "e2e_p95_s": 2.810986, "acceptance_rate": "unknown", "peak_vram_mib": "", "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_code_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_code_c1.csv"}
+[2026-08-15T04:03:09+00:00] benchmark variant=base workload=code concurrency=4 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "code", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 318.149041, "req_s": 1.24277, "ttft_p95_s": 0.062898, "tpot_p95_s": 0.012058, "itl_p95_s": 0.012421, "e2e_p95_s": 3.117521, "acceptance_rate": "unknown", "peak_vram_mib": "", "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_code_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_code_c4.csv"}
+[2026-08-15T04:03:57+00:00] benchmark variant=base workload=code concurrency=8 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "code", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 562.811659, "req_s": 2.198483, "ttft_p95_s": 0.076371, "tpot_p95_s": 0.012746, "itl_p95_s": 0.013238, "e2e_p95_s": 3.31446, "acceptance_rate": "unknown", "peak_vram_mib": "", "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_code_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_code_c8.csv"}
+[2026-08-15T04:04:27+00:00] benchmark variant=base workload=code concurrency=16 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "code", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 917.031942, "req_s": 3.582156, "ttft_p95_s": 0.110243, "tpot_p95_s": 0.014062, "itl_p95_s": 0.015405, "e2e_p95_s": 3.684649, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_code_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_code_c16.csv"}
+[2026-08-15T04:04:48+00:00] benchmark variant=base workload=rag concurrency=1 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "rag", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 85.908785, "req_s": 0.335581, "ttft_p95_s": 0.061232, "tpot_p95_s": 0.011532, "itl_p95_s": 0.01183, "e2e_p95_s": 2.996013, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_rag_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_rag_c1.csv"}
+[2026-08-15T04:07:47+00:00] benchmark variant=base workload=rag concurrency=4 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "rag", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 281.398275, "req_s": 1.099212, "ttft_p95_s": 0.094693, "tpot_p95_s": 0.01359, "itl_p95_s": 0.014076, "e2e_p95_s": 3.542213, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_rag_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_rag_c4.csv"}
+[2026-08-15T04:09:03+00:00] benchmark variant=base workload=rag concurrency=8 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "rag", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 480.664191, "req_s": 1.877594, "ttft_p95_s": 0.123662, "tpot_p95_s": 0.015002, "itl_p95_s": 0.015644, "e2e_p95_s": 3.932806, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_rag_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_rag_c8.csv"}
+[2026-08-15T04:09:59+00:00] benchmark variant=base workload=rag concurrency=16 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "rag", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 726.143706, "req_s": 2.836499, "ttft_p95_s": 0.153662, "tpot_p95_s": 0.018404, "itl_p95_s": 0.019684, "e2e_p95_s": 4.81555, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_rag_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_rag_c16.csv"}
+[2026-08-15T04:10:47+00:00] benchmark variant=base workload=qa concurrency=1 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "qa", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 93.208462, "req_s": 0.364096, "ttft_p95_s": 0.04953, "tpot_p95_s": 0.010648, "itl_p95_s": 0.010772, "e2e_p95_s": 2.759046, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_qa_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_qa_c1.csv"}
+[2026-08-15T04:13:10+00:00] benchmark variant=base workload=qa concurrency=4 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "qa", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 324.363635, "req_s": 1.267045, "ttft_p95_s": 0.050271, "tpot_p95_s": 0.011846, "itl_p95_s": 0.012301, "e2e_p95_s": 3.058731, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_qa_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_qa_c4.csv"}
+[2026-08-15T04:13:56+00:00] benchmark variant=base workload=qa concurrency=8 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "qa", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 579.335875, "req_s": 2.263031, "ttft_p95_s": 0.064085, "tpot_p95_s": 0.0124, "itl_p95_s": 0.013079, "e2e_p95_s": 3.21036, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_qa_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_qa_c8.csv"}
+[2026-08-15T04:14:25+00:00] benchmark variant=base workload=qa concurrency=16 requests=50
+{"model": "spec-base", "method": "baseline", "num_speculative_tokens": "", "workload": "qa", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 965.528109, "req_s": 3.771594, "ttft_p95_s": 0.063094, "tpot_p95_s": 0.013299, "itl_p95_s": 0.014792, "e2e_p95_s": 3.447795, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/base_qa_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_base_qa_c16.csv"}
+[2026-08-15T04:14:45+00:00] trying focused MTP smoke
+[2026-08-15T04:14:45+00:00] service hygiene before variant switch
+[2026-08-15T04:14:50+00:00] starting server variant=mtp_k1 served_model=spec-mtp-k1 spec_config={"method":"mtp","num_speculative_tokens":1}
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+[2026-08-15T04:15:06+00:00] server failed for mtp_k1
+[2026-08-15T04:15:06+00:00] service hygiene before variant switch
+[2026-08-15T04:15:11+00:00] MTP unavailable; falling back to ngram variants
+[2026-08-15T04:15:11+00:00] service hygiene before variant switch
+[2026-08-15T04:15:16+00:00] starting server variant=ngram_k1 served_model=spec-ngram-k1 spec_config={"method":"ngram","num_speculative_tokens":1,"prompt_lookup_min":5,"prompt_lookup_max":5}
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+[2026-08-15T04:16:27+00:00] confirmed /v1/models for spec-ngram-k1
+[2026-08-15T04:16:27+00:00] benchmark variant=ngram_k4 workload=code concurrency=1 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "code", "concurrency": 1, "requests": 50, "successes": 0, "failures": 50, "output_tok_s": 0.0, "req_s": 0.0, "ttft_p95_s": "", "tpot_p95_s": "", "itl_p95_s": "", "e2e_p95_s": "", "acceptance_rate": "unknown", "peak_vram_mib": 22536, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_code_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_code_c1.csv"}
+[2026-08-15T04:16:35+00:00] benchmark variant=ngram_k4 workload=code concurrency=4 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "code", "concurrency": 4, "requests": 50, "successes": 0, "failures": 50, "output_tok_s": 0.0, "req_s": 0.0, "ttft_p95_s": "", "tpot_p95_s": "", "itl_p95_s": "", "e2e_p95_s": "", "acceptance_rate": "unknown", "peak_vram_mib": 22536, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_code_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_code_c4.csv"}
+[2026-08-15T04:16:42+00:00] benchmark variant=ngram_k4 workload=code concurrency=8 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "code", "concurrency": 8, "requests": 50, "successes": 0, "failures": 50, "output_tok_s": 0.0, "req_s": 0.0, "ttft_p95_s": "", "tpot_p95_s": "", "itl_p95_s": "", "e2e_p95_s": "", "acceptance_rate": "unknown", "peak_vram_mib": 22536, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_code_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_code_c8.csv"}
+[2026-08-15T04:16:50+00:00] benchmark variant=ngram_k4 workload=code concurrency=16 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "code", "concurrency": 16, "requests": 50, "successes": 0, "failures": 50, "output_tok_s": 0.0, "req_s": 0.0, "ttft_p95_s": "", "tpot_p95_s": "", "itl_p95_s": "", "e2e_p95_s": "", "acceptance_rate": "unknown", "peak_vram_mib": 22536, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_code_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_code_c16.csv"}
+[2026-08-15T04:16:57+00:00] benchmark variant=ngram_k4 workload=rag concurrency=1 requests=50
+[2026-08-15T04:18:35+00:00] spec decode runner start
+[2026-08-15T04:18:35+00:00] model already complete at /root/autodl-tmp/models/fastdeploy/Qwen/Qwen3-4B
+Python 3.12.3
+numpy==2.2.6
+setuptools==79.0.1
+tokenizers==0.21.4
+torch==2.8.0
+transformers==4.55.4
+vllm==0.10.2
+Sat Aug 15 04:18:35 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4090        Off |   00000000:9B:00.0 Off |                  Off |
+| 32%   31C    P8             19W /  450W |       2MiB /  24564MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[2026-08-15T04:18:35+00:00] service hygiene before variant switch
+[2026-08-15T04:18:40+00:00] starting server variant=ngram_k1 served_model=spec-ngram-k1 spec_config={"method":"ngram","num_speculative_tokens":1,"prompt_lookup_min":5,"prompt_lookup_max":5}
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+[2026-08-15T04:19:22+00:00] confirmed /v1/models for spec-ngram-k1
+[2026-08-15T04:19:22+00:00] benchmark variant=ngram_k1 workload=code concurrency=1 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "code", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 90.740168, "req_s": 0.354454, "ttft_p95_s": 0.039573, "tpot_p95_s": 0.010984, "itl_p95_s": 0.011231, "e2e_p95_s": 2.833515, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_code_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_code_c1.csv"}
+[2026-08-15T04:21:52+00:00] benchmark variant=ngram_k1 workload=code concurrency=4 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "code", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 315.756435, "req_s": 1.233424, "ttft_p95_s": 0.052829, "tpot_p95_s": 0.012269, "itl_p95_s": 0.012727, "e2e_p95_s": 3.176284, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_code_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_code_c4.csv"}
+[2026-08-15T04:22:40+00:00] benchmark variant=ngram_k1 workload=code concurrency=8 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "code", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 558.660355, "req_s": 2.182267, "ttft_p95_s": 0.075169, "tpot_p95_s": 0.012855, "itl_p95_s": 0.013805, "e2e_p95_s": 3.333989, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_code_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_code_c8.csv"}
+[2026-08-15T04:23:10+00:00] benchmark variant=ngram_k1 workload=code concurrency=16 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "code", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 909.077404, "req_s": 3.551084, "ttft_p95_s": 0.097248, "tpot_p95_s": 0.014218, "itl_p95_s": 0.015563, "e2e_p95_s": 3.710855, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_code_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_code_c16.csv"}
+[2026-08-15T04:23:32+00:00] benchmark variant=ngram_k1 workload=rag concurrency=1 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "rag", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 87.403707, "req_s": 0.341421, "ttft_p95_s": 0.062043, "tpot_p95_s": 0.011376, "itl_p95_s": 0.017531, "e2e_p95_s": 2.957261, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_rag_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_rag_c1.csv"}
+[2026-08-15T04:26:29+00:00] benchmark variant=ngram_k1 workload=rag concurrency=4 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "rag", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 279.200575, "req_s": 1.090627, "ttft_p95_s": 0.1001, "tpot_p95_s": 0.013931, "itl_p95_s": 0.018087, "e2e_p95_s": 3.619938, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_rag_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_rag_c4.csv"}
+[2026-08-15T04:27:46+00:00] benchmark variant=ngram_k1 workload=rag concurrency=8 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "rag", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 476.507961, "req_s": 1.861359, "ttft_p95_s": 0.126076, "tpot_p95_s": 0.015444, "itl_p95_s": 0.019039, "e2e_p95_s": 4.018608, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_rag_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_rag_c8.csv"}
+[2026-08-15T04:28:43+00:00] benchmark variant=ngram_k1 workload=rag concurrency=16 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "rag", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 741.521254, "req_s": 2.896567, "ttft_p95_s": 0.169385, "tpot_p95_s": 0.018203, "itl_p95_s": 0.020696, "e2e_p95_s": 4.743792, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_rag_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_rag_c16.csv"}
+[2026-08-15T04:29:30+00:00] benchmark variant=ngram_k1 workload=qa concurrency=1 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "qa", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 94.575743, "req_s": 0.369436, "ttft_p95_s": 0.048719, "tpot_p95_s": 0.010498, "itl_p95_s": 0.011271, "e2e_p95_s": 2.723078, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_qa_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_qa_c1.csv"}
+[2026-08-15T04:31:52+00:00] benchmark variant=ngram_k1 workload=qa concurrency=4 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "qa", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 329.861026, "req_s": 1.28852, "ttft_p95_s": 0.047149, "tpot_p95_s": 0.011638, "itl_p95_s": 0.012382, "e2e_p95_s": 3.013627, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_qa_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_qa_c4.csv"}
+[2026-08-15T04:32:37+00:00] benchmark variant=ngram_k1 workload=qa concurrency=8 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "qa", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 586.090213, "req_s": 2.289415, "ttft_p95_s": 0.055839, "tpot_p95_s": 0.012298, "itl_p95_s": 0.013753, "e2e_p95_s": 3.186039, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_qa_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_qa_c8.csv"}
+[2026-08-15T04:33:06+00:00] benchmark variant=ngram_k1 workload=qa concurrency=16 requests=50
+{"model": "spec-ngram-k1", "method": "ngram", "num_speculative_tokens": "1", "workload": "qa", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 965.375143, "req_s": 3.770997, "ttft_p95_s": 0.06376, "tpot_p95_s": 0.013392, "itl_p95_s": 0.015978, "e2e_p95_s": 3.4775, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k1_qa_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k1_qa_c16.csv"}
+[2026-08-15T04:33:25+00:00] service hygiene before variant switch
+[2026-08-15T04:33:30+00:00] starting server variant=ngram_k2 served_model=spec-ngram-k2 spec_config={"method":"ngram","num_speculative_tokens":2,"prompt_lookup_min":5,"prompt_lookup_max":5}
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+[2026-08-15T04:34:13+00:00] confirmed /v1/models for spec-ngram-k2
+[2026-08-15T04:34:13+00:00] benchmark variant=ngram_k2 workload=code concurrency=1 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "code", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 91.017062, "req_s": 0.355535, "ttft_p95_s": 0.038228, "tpot_p95_s": 0.01099, "itl_p95_s": 0.011293, "e2e_p95_s": 2.836119, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_code_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_code_c1.csv"}
+[2026-08-15T04:36:41+00:00] benchmark variant=ngram_k2 workload=code concurrency=4 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "code", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 315.52669, "req_s": 1.232526, "ttft_p95_s": 0.061968, "tpot_p95_s": 0.012109, "itl_p95_s": 0.012764, "e2e_p95_s": 3.143186, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_code_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_code_c4.csv"}
+[2026-08-15T04:37:29+00:00] benchmark variant=ngram_k2 workload=code concurrency=8 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "code", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 557.356629, "req_s": 2.177174, "ttft_p95_s": 0.069428, "tpot_p95_s": 0.012853, "itl_p95_s": 0.013838, "e2e_p95_s": 3.343926, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_code_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_code_c8.csv"}
+[2026-08-15T04:38:00+00:00] benchmark variant=ngram_k2 workload=code concurrency=16 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "code", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 909.651277, "req_s": 3.553325, "ttft_p95_s": 0.085452, "tpot_p95_s": 0.014296, "itl_p95_s": 0.015541, "e2e_p95_s": 3.728165, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_code_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_code_c16.csv"}
+[2026-08-15T04:38:21+00:00] benchmark variant=ngram_k2 workload=rag concurrency=1 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "rag", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 89.832547, "req_s": 0.350908, "ttft_p95_s": 0.059603, "tpot_p95_s": 0.011055, "itl_p95_s": 0.017521, "e2e_p95_s": 2.875641, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_rag_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_rag_c1.csv"}
+[2026-08-15T04:41:15+00:00] benchmark variant=ngram_k2 workload=rag concurrency=4 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "rag", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 287.432472, "req_s": 1.122783, "ttft_p95_s": 0.089286, "tpot_p95_s": 0.013424, "itl_p95_s": 0.018009, "e2e_p95_s": 3.491121, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_rag_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_rag_c4.csv"}
+[2026-08-15T04:42:31+00:00] benchmark variant=ngram_k2 workload=rag concurrency=8 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "rag", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 488.980364, "req_s": 1.91008, "ttft_p95_s": 0.121744, "tpot_p95_s": 0.015056, "itl_p95_s": 0.018984, "e2e_p95_s": 3.91704, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_rag_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_rag_c8.csv"}
+[2026-08-15T04:43:27+00:00] benchmark variant=ngram_k2 workload=rag concurrency=16 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "rag", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 761.585409, "req_s": 2.974943, "ttft_p95_s": 0.131275, "tpot_p95_s": 0.017711, "itl_p95_s": 0.020599, "e2e_p95_s": 4.618161, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_rag_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_rag_c16.csv"}
+[2026-08-15T04:44:14+00:00] benchmark variant=ngram_k2 workload=qa concurrency=1 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "qa", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 95.080332, "req_s": 0.371408, "ttft_p95_s": 0.050097, "tpot_p95_s": 0.010496, "itl_p95_s": 0.011111, "e2e_p95_s": 2.724063, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_qa_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_qa_c1.csv"}
+[2026-08-15T04:46:35+00:00] benchmark variant=ngram_k2 workload=qa concurrency=4 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "qa", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 332.130836, "req_s": 1.297386, "ttft_p95_s": 0.038368, "tpot_p95_s": 0.011621, "itl_p95_s": 0.012339, "e2e_p95_s": 2.998674, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_qa_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_qa_c4.csv"}
+[2026-08-15T04:47:20+00:00] benchmark variant=ngram_k2 workload=qa concurrency=8 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "qa", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 587.661686, "req_s": 2.295553, "ttft_p95_s": 0.062201, "tpot_p95_s": 0.012205, "itl_p95_s": 0.013899, "e2e_p95_s": 3.168956, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_qa_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_qa_c8.csv"}
+[2026-08-15T04:47:48+00:00] benchmark variant=ngram_k2 workload=qa concurrency=16 requests=50
+{"model": "spec-ngram-k2", "method": "ngram", "num_speculative_tokens": "2", "workload": "qa", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 975.122711, "req_s": 3.809073, "ttft_p95_s": 0.063073, "tpot_p95_s": 0.0133, "itl_p95_s": 0.015856, "e2e_p95_s": 3.446975, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k2_qa_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k2_qa_c16.csv"}
+[2026-08-15T04:48:07+00:00] service hygiene before variant switch
+[2026-08-15T04:48:12+00:00] starting server variant=ngram_k3 served_model=spec-ngram-k3 spec_config={"method":"ngram","num_speculative_tokens":3,"prompt_lookup_min":5,"prompt_lookup_max":5}
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+[2026-08-15T04:48:55+00:00] confirmed /v1/models for spec-ngram-k3
+[2026-08-15T04:48:55+00:00] benchmark variant=ngram_k3 workload=code concurrency=1 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "code", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 91.122093, "req_s": 0.355946, "ttft_p95_s": 0.040794, "tpot_p95_s": 0.01093, "itl_p95_s": 0.011088, "e2e_p95_s": 2.823122, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_code_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_code_c1.csv"}
+[2026-08-15T04:51:23+00:00] benchmark variant=ngram_k3 workload=code concurrency=4 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "code", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 315.620917, "req_s": 1.232894, "ttft_p95_s": 0.058849, "tpot_p95_s": 0.012256, "itl_p95_s": 0.012854, "e2e_p95_s": 3.179055, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_code_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_code_c4.csv"}
+[2026-08-15T04:52:11+00:00] benchmark variant=ngram_k3 workload=code concurrency=8 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "code", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 557.496761, "req_s": 2.177722, "ttft_p95_s": 0.080117, "tpot_p95_s": 0.012859, "itl_p95_s": 0.014003, "e2e_p95_s": 3.337525, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_code_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_code_c8.csv"}
+[2026-08-15T04:52:42+00:00] benchmark variant=ngram_k3 workload=code concurrency=16 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "code", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 904.617141, "req_s": 3.533661, "ttft_p95_s": 0.096535, "tpot_p95_s": 0.014304, "itl_p95_s": 0.015867, "e2e_p95_s": 3.737962, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_code_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_code_c16.csv"}
+[2026-08-15T04:53:03+00:00] benchmark variant=ngram_k3 workload=rag concurrency=1 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "rag", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 91.529291, "req_s": 0.357536, "ttft_p95_s": 0.059176, "tpot_p95_s": 0.010873, "itl_p95_s": 0.01385, "e2e_p95_s": 2.830542, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_rag_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_rag_c1.csv"}
+[2026-08-15T04:55:54+00:00] benchmark variant=ngram_k3 workload=rag concurrency=4 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "rag", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 293.067808, "req_s": 1.144796, "ttft_p95_s": 0.090224, "tpot_p95_s": 0.013276, "itl_p95_s": 0.018087, "e2e_p95_s": 3.439217, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_rag_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_rag_c4.csv"}
+[2026-08-15T04:57:08+00:00] benchmark variant=ngram_k3 workload=rag concurrency=8 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "rag", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 496.633779, "req_s": 1.939976, "ttft_p95_s": 0.112877, "tpot_p95_s": 0.014938, "itl_p95_s": 0.019043, "e2e_p95_s": 3.87397, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_rag_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_rag_c8.csv"}
+[2026-08-15T04:58:04+00:00] benchmark variant=ngram_k3 workload=rag concurrency=16 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "rag", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 776.415822, "req_s": 3.032874, "ttft_p95_s": 0.169508, "tpot_p95_s": 0.017507, "itl_p95_s": 0.02091, "e2e_p95_s": 4.573501, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_rag_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_rag_c16.csv"}
+[2026-08-15T04:58:51+00:00] benchmark variant=ngram_k3 workload=qa concurrency=1 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "qa", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 95.407524, "req_s": 0.372686, "ttft_p95_s": 0.047691, "tpot_p95_s": 0.010474, "itl_p95_s": 0.011154, "e2e_p95_s": 2.716587, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_qa_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_qa_c1.csv"}
+[2026-08-15T05:01:11+00:00] benchmark variant=ngram_k3 workload=qa concurrency=4 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "qa", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 332.569995, "req_s": 1.299102, "ttft_p95_s": 0.04363, "tpot_p95_s": 0.011593, "itl_p95_s": 0.012413, "e2e_p95_s": 2.987001, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_qa_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_qa_c4.csv"}
+[2026-08-15T05:01:56+00:00] benchmark variant=ngram_k3 workload=qa concurrency=8 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "qa", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 592.876684, "req_s": 2.315925, "ttft_p95_s": 0.062883, "tpot_p95_s": 0.012141, "itl_p95_s": 0.013766, "e2e_p95_s": 3.144187, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_qa_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_qa_c8.csv"}
+[2026-08-15T05:02:24+00:00] benchmark variant=ngram_k3 workload=qa concurrency=16 requests=50
+{"model": "spec-ngram-k3", "method": "ngram", "num_speculative_tokens": "3", "workload": "qa", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 979.561413, "req_s": 3.826412, "ttft_p95_s": 0.071835, "tpot_p95_s": 0.013213, "itl_p95_s": 0.015805, "e2e_p95_s": 3.424179, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k3_qa_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k3_qa_c16.csv"}
+[2026-08-15T05:02:43+00:00] service hygiene before variant switch
+[2026-08-15T05:02:48+00:00] starting server variant=ngram_k4 served_model=spec-ngram-k4 spec_config={"method":"ngram","num_speculative_tokens":4,"prompt_lookup_min":5,"prompt_lookup_max":5}
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
+[2026-08-15T05:03:29+00:00] confirmed /v1/models for spec-ngram-k4
+[2026-08-15T05:03:29+00:00] benchmark variant=ngram_k4 workload=code concurrency=1 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "code", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 91.173759, "req_s": 0.356147, "ttft_p95_s": 0.03841, "tpot_p95_s": 0.010945, "itl_p95_s": 0.01113, "e2e_p95_s": 2.82824, "acceptance_rate": "unknown", "peak_vram_mib": 22536, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_code_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_code_c1.csv"}
+[2026-08-15T05:05:57+00:00] benchmark variant=ngram_k4 workload=code concurrency=4 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "code", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 315.6056, "req_s": 1.232834, "ttft_p95_s": 0.061565, "tpot_p95_s": 0.012174, "itl_p95_s": 0.012852, "e2e_p95_s": 3.142387, "acceptance_rate": "unknown", "peak_vram_mib": 22536, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_code_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_code_c4.csv"}
+[2026-08-15T05:06:45+00:00] benchmark variant=ngram_k4 workload=code concurrency=8 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "code", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 556.816354, "req_s": 2.175064, "ttft_p95_s": 0.066346, "tpot_p95_s": 0.012884, "itl_p95_s": 0.014125, "e2e_p95_s": 3.342398, "acceptance_rate": "unknown", "peak_vram_mib": 22536, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_code_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_code_c8.csv"}
+[2026-08-15T05:07:15+00:00] benchmark variant=ngram_k4 workload=code concurrency=16 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "code", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 906.446258, "req_s": 3.540806, "ttft_p95_s": 0.092196, "tpot_p95_s": 0.014311, "itl_p95_s": 0.01584, "e2e_p95_s": 3.727036, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_code_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_code_c16.csv"}
+[2026-08-15T05:07:37+00:00] benchmark variant=ngram_k4 workload=rag concurrency=1 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "rag", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 91.647385, "req_s": 0.357998, "ttft_p95_s": 0.059083, "tpot_p95_s": 0.010862, "itl_p95_s": 0.013891, "e2e_p95_s": 2.826422, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_rag_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_rag_c1.csv"}
+[2026-08-15T05:10:28+00:00] benchmark variant=ngram_k4 workload=rag concurrency=4 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "rag", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 292.820465, "req_s": 1.14383, "ttft_p95_s": 0.073394, "tpot_p95_s": 0.013213, "itl_p95_s": 0.018049, "e2e_p95_s": 3.427098, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_rag_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_rag_c4.csv"}
+[2026-08-15T05:11:42+00:00] benchmark variant=ngram_k4 workload=rag concurrency=8 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "rag", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 499.13994, "req_s": 1.949765, "ttft_p95_s": 0.12715, "tpot_p95_s": 0.014973, "itl_p95_s": 0.019061, "e2e_p95_s": 3.882687, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_rag_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_rag_c8.csv"}
+[2026-08-15T05:12:37+00:00] benchmark variant=ngram_k4 workload=rag concurrency=16 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "rag", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 779.321125, "req_s": 3.044223, "ttft_p95_s": 0.162269, "tpot_p95_s": 0.017437, "itl_p95_s": 0.020997, "e2e_p95_s": 4.576664, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_rag_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_rag_c16.csv"}
+[2026-08-15T05:13:24+00:00] benchmark variant=ngram_k4 workload=qa concurrency=1 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "qa", "concurrency": 1, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 95.926807, "req_s": 0.374714, "ttft_p95_s": 0.048455, "tpot_p95_s": 0.010424, "itl_p95_s": 0.01112, "e2e_p95_s": 2.703036, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_qa_c1.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_qa_c1.csv"}
+[2026-08-15T05:15:44+00:00] benchmark variant=ngram_k4 workload=qa concurrency=4 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "qa", "concurrency": 4, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 333.741228, "req_s": 1.303677, "ttft_p95_s": 0.0479, "tpot_p95_s": 0.011532, "itl_p95_s": 0.012454, "e2e_p95_s": 2.981773, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_qa_c4.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_qa_c4.csv"}
+[2026-08-15T05:16:29+00:00] benchmark variant=ngram_k4 workload=qa concurrency=8 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "qa", "concurrency": 8, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 594.34745, "req_s": 2.32167, "ttft_p95_s": 0.065317, "tpot_p95_s": 0.012093, "itl_p95_s": 0.01375, "e2e_p95_s": 3.133976, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_qa_c8.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_qa_c8.csv"}
+[2026-08-15T05:16:57+00:00] benchmark variant=ngram_k4 workload=qa concurrency=16 requests=50
+{"model": "spec-ngram-k4", "method": "ngram", "num_speculative_tokens": "4", "workload": "qa", "concurrency": 16, "requests": 50, "successes": 50, "failures": 0, "output_tok_s": 980.788649, "req_s": 3.831206, "ttft_p95_s": 0.07978, "tpot_p95_s": 0.013254, "itl_p95_s": 0.015996, "e2e_p95_s": 3.424791, "acceptance_rate": "unknown", "peak_vram_mib": 22538, "raw_json": "/root/autodl-tmp/spec_decode_4090/raw_json/ngram_k4_qa_c16.json", "gpu_csv": "/root/autodl-tmp/spec_decode_4090/logs/gpu_power_ngram_k4_qa_c16.csv"}
+[2026-08-15T05:17:16+00:00] service hygiene before variant switch
+Sat Aug 15 05:17:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4090        Off |   00000000:9B:00.0 Off |                  Off |
+| 60%   48C    P5             37W /  450W |       2MiB /  24564MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[2026-08-15T05:17:21+00:00] spec decode runner complete
