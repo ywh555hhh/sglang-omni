@@ -1,0 +1,56 @@
+Fri Aug 14 18:49:55 UTC 2026
+Linux 1e08ca86ee0c 5.15.0-113-generic #123-Ubuntu SMP Mon Jun 10 08:16:17 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
+NAME="openEuler"
+VERSION="24.03 (LTS-SP3)"
+ID="openEuler"
+VERSION_ID="24.03"
+PRETTY_NAME="openEuler 24.03 (LTS-SP3)"
+ANSI_COLOR="0;31"
+
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.0.rc1                            Version: 26.0.rc1                                                    |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 12    910B2C              | OK            | 85.3                 33                      0    / 0                |
+| 0                         | 0000:E2:00.0  | 0                    0    / 0                3431 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 12                                                                             |
++===========================+===============+======================================================================+
+Python 3.12.13
+torch 2.10.0+cpu
+torch_npu 2.10.0
+device_count 1
+current_device 0
+ASCEND_AICPU_PATH=/usr/local/Ascend/cann-9.0.0
+ASCEND_HOME_PATH=/usr/local/Ascend/cann-9.0.0
+ASCEND_OPP_PATH=/usr/local/Ascend/cann-9.0.0/opp
+ASCEND_TOOLKIT_HOME=/usr/local/Ascend/cann-9.0.0
+ATB_COMPARE_TILING_EVERY_KERNEL=0
+ATB_HOME_PATH=/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1
+ATB_MATMUL_SHUFFLE_K_ENABLE=1
+ATB_OPSRUNNER_KERNEL_CACHE_GLOABL_COUNT=5
+ATB_OPSRUNNER_KERNEL_CACHE_LOCAL_COUNT=1
+ATB_SHARE_MEMORY_NAME_SUFFIX=
+ATB_STREAM_SYNC_EVERY_KERNEL_ENABLE=0
+ATB_STREAM_SYNC_EVERY_OPERATION_ENABLE=0
+ATB_STREAM_SYNC_EVERY_RUNNER_ENABLE=0
+ATB_WORKSPACE_MEM_ALLOC_ALG_TYPE=1
+batch_invariant_ops @ file:///vllm-workspace/vllm-ascend/csrc/torch_ops_extension/batch_invariant_ops/dist/batch_invariant_ops-1.0.0-cp312-cp312-linux_x86_64.whl#sha256=de420f80859bf5c23e9d5c90bf2289a10725fb388b2c60d9f72227189d5fb8d3
+npu_ops_transformer @ file:///root/selfgz5232826026/python/site-packages/npu_ops_transformer-1.0.0-py3-none-any.whl#sha256=f893a3c60ae2dcb8063a1e419e8d6ebc32cb4b1797e2b0dc2f6a4d5062b72fbf
+safetensors==0.8.0
+torch==2.10.0+cpu
+torch_npu==2.10.0
+torchaudio==2.10.0+cpu
+torchvision==0.25.0+cpu
+transformers==5.5.4
+triton_ascend==3.2.1
+-e git+https://github.com/vllm-project/vllm.git@ad7125a431e176d4161099480a66f0169609a690#egg=vllm
+-e git+https://github.com/vllm-project/vllm-ascend@80610e4438dba05011b05f89fc45d91e96992671#egg=vllm_ascend
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          30G  580M   30G   2% /
+overlay          30G  580M   30G   2% /
